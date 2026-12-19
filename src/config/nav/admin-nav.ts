@@ -1,0 +1,10 @@
+import { Building2, LayoutDashboard, Package, Settings, Users } from "lucide-react";
+import type { NavItem } from "@/types/nav";
+
+export const adminNav: NavItem[] = [
+  { title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+  { title: "Companies", href: "/admin/companies", icon: Building2 },
+  { title: "Packages", href: "/admin/packages", icon: Package },
+  { title: "Users", href: "/admin/users", icon: Users },
+  { title: "Settings", href: "/admin/settings", icon: Settings },
+];
