@@ -17,6 +17,15 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(undefined, async (error) => {
+  // The package ran out: reload the profile so the package guard sends the user to choose one.
+  if (error.response?.status === 403 && error.response.data?.errorCode === "NO_ACTIVE_PACKAGE") {
+    import("@/services/auth.service") // dynamic: the service imports this file
+      .then(({ AuthService }) => AuthService.me())
+      .then((user) => useAuthStore.getState().setUser(user))
+      .catch(() => {});
+    throw error;
+  }
+
   const original = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined;
   if (!original || error.response?.status !== 401 || original._retry || NO_RETRY.includes(original.url ?? "")) {
     throw error;
