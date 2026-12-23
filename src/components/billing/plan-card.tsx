@@ -27,13 +27,13 @@ export function PlanCard({ plan, isPrevious, running, excessDrivers, onChoose }:
     <article
       className={cn(
         "relative flex flex-col overflow-hidden rounded-3xl border bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-950/5",
-        isPrevious ? "border-[oklch(0.62_0.19_252)]/50 ring-1 ring-[oklch(0.62_0.19_252)]/30" : "border-border/70",
+        isPrevious ? "border-brand/50 ring-1 ring-brand/30" : "border-border/70",
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-[oklch(0.62_0.19_252)]/10 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-brand/10 to-transparent" />
 
       <header className="relative flex items-start justify-between gap-3">
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)] text-white shadow-md shadow-blue-900/20">
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-brand text-white shadow-md shadow-blue-900/20">
           <PackageIcon className="size-6" />
         </span>
         {isPrevious && (

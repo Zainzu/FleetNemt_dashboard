@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { AppShellSkeleton } from "@/components/layout/app-shell-skeleton";
 import { homePath } from "@/lib/auth/home-path";
+import { loginPathOf } from "@/lib/auth/login-path";
 import { useAuthStore } from "@/store/auth-store";
 import type { UserRole } from "@/types/auth";
 
@@ -14,10 +15,12 @@ export function RoleGuard({ allow, children }: { allow: UserRole[]; children: Re
   const user = useAuthStore((s) => s.user);
   const allowed = status === "authenticated" && !!user && allow.includes(user.role);
 
+  const loginPath = loginPathOf(allow[0]);
+
   useEffect(() => {
-    if (status === "guest") router.replace("/login");
+    if (status === "guest") router.replace(loginPath);
     else if (user && !allowed) router.replace(homePath(user));
-  }, [status, user, allowed, router]);
+  }, [status, user, allowed, loginPath, router]);
 
   return allowed ? children : <AppShellSkeleton />;
 }

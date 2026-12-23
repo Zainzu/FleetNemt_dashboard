@@ -24,7 +24,7 @@ export function UserPlanSummary({ user }: { user: User }) {
       <span
         className={cn(
           "flex size-9 shrink-0 items-center justify-center rounded-lg text-white",
-          state === "ACTIVE" ? "bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)]" : ended ? "bg-red-500" : state === "PAUSED" ? "bg-amber-500" : "bg-muted-foreground/40",
+          state === "ACTIVE" ? "bg-linear-to-br from-primary to-brand" : ended ? "bg-red-500" : state === "PAUSED" ? "bg-amber-500" : "bg-muted-foreground/40",
         )}
       >
         <PackageIcon className="size-4.5" />

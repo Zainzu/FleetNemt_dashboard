@@ -1,15 +1,15 @@
 "use client";
 
-import { Loader2, MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { useResendCode } from "@/hooks/auth/use-resend-code";
 import { useVerifyEmail } from "@/hooks/auth/use-verify-email";
 import { useSecondsLeft } from "@/hooks/use-seconds-left";
 import { pendingVerification } from "@/lib/auth/pending-verification";
+import { AuthHeader } from "./auth-header";
+import { AuthSubmit } from "./auth-submit";
 
 const CODE_LENGTH = 6;
 
@@ -39,15 +39,11 @@ export function VerifyEmailForm() {
   };
 
   return (
-    <div className="py-6">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
-        <MailCheck className="size-6" />
-      </span>
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight">Check your email</h1>
-      <p className="mt-1 text-sm text-muted-foreground">
+    <div>
+      <AuthHeader title="Check your email">
         We sent a 6-digit code to <span className="font-medium text-foreground">{pending.email}</span>. It expires in 10
         minutes.
-      </p>
+      </AuthHeader>
 
       <form onSubmit={handleSubmit} className="mt-8 grid gap-6">
         <InputOTP
@@ -61,21 +57,20 @@ export function VerifyEmailForm() {
           aria-label="Verification code"
           containerClassName="justify-center"
         >
-          <InputOTPGroup className="gap-2.5">
+          <InputOTPGroup className="gap-1.5 sm:gap-2.5">
             {Array.from({ length: CODE_LENGTH }, (_, i) => (
               <InputOTPSlot
                 key={i}
                 index={i}
-                className="size-12 rounded-xl border text-lg font-semibold first:rounded-xl last:rounded-xl sm:size-14"
+                className="h-12 w-[10.5vw] rounded-xl border text-lg font-semibold first:rounded-xl last:rounded-xl sm:size-14"
               />
             ))}
           </InputOTPGroup>
         </InputOTP>
 
-        <Button type="submit" disabled={code.length < CODE_LENGTH || verifying} className="h-11 w-full text-sm">
-          {verifying && <Loader2 className="size-4 animate-spin" />}
-          {verifying ? "Verifying…" : "Verify email"}
-        </Button>
+        <AuthSubmit busy={verifying} busyLabel="Verifying…" disabled={code.length < CODE_LENGTH}>
+          Verify email
+        </AuthSubmit>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
@@ -84,7 +79,7 @@ export function VerifyEmailForm() {
           type="button"
           disabled={secondsLeft > 0 || resend.isPending}
           onClick={() => resend.mutate(pending.email)}
-          className="font-medium text-primary tabular-nums hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
+          className="font-medium text-brand-strong tabular-nums hover:underline disabled:cursor-not-allowed disabled:text-muted-foreground disabled:no-underline"
         >
           {secondsLeft > 0 ? `Resend in 0:${String(secondsLeft).padStart(2, "0")}` : "Resend code"}
         </button>

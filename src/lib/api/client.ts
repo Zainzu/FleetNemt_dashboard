@@ -3,7 +3,7 @@ import { endSession, refreshSession } from "@/lib/auth/session";
 import { useAuthStore } from "@/store/auth-store";
 
 // A 401 from these means "log in again", not "refresh and retry".
-const NO_RETRY = ["/auth/web/login", "/auth/refresh", "/auth/logout"];
+const NO_RETRY = ["/auth/web/login", "/auth/admin/login", "/auth/refresh", "/auth/logout"];
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,

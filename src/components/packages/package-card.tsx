@@ -27,7 +27,7 @@ export function PackageCard({ pkg, statusPending, onEdit, onToggleStatus }: Pack
       <div
         className={cn(
           "pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b to-transparent",
-          active ? "from-[oklch(0.62_0.19_252)]/10" : "from-muted",
+          active ? "from-brand/10" : "from-muted",
         )}
       />
 
@@ -36,7 +36,7 @@ export function PackageCard({ pkg, statusPending, onEdit, onToggleStatus }: Pack
           className={cn(
             "flex size-12 items-center justify-center rounded-2xl text-white shadow-md",
             active
-              ? "bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)] shadow-blue-900/20"
+              ? "bg-linear-to-br from-primary to-brand shadow-blue-900/20"
               : "bg-muted-foreground/40 shadow-none",
           )}
         >

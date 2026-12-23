@@ -4,6 +4,7 @@ import { Building2, Plus, RotateCw, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PageSizeSelect } from "@/components/page-size-select";
 import { PaginationBar } from "@/components/pagination-bar";
 import { SegmentedFilter } from "@/components/segmented-filter";
@@ -87,16 +88,16 @@ export function CompaniesView({ page, limit, search, status, packageState }: Com
 
   return (
     <div className="px-6 py-8 md:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Companies</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Every company on FleetNemt, their admin and their package.</p>
-        </div>
-        <Button className="h-11 rounded-xl px-5" onClick={() => setAdding(true)}>
-          <Plus />
-          Add company
-        </Button>
-      </div>
+      <PageHeader
+        title="Companies"
+        text="Every company on FleetNemt, their admin and their package."
+        action={
+          <Button className="h-11 rounded-xl px-5" onClick={() => setAdding(true)}>
+            <Plus />
+            Add company
+          </Button>
+        }
+      />
 
       <div className="mt-8 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="relative w-full xl:max-w-lg">

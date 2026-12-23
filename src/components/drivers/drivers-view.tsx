@@ -4,6 +4,7 @@ import { Plus, RotateCw, Search, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PageSizeSelect } from "@/components/page-size-select";
 import { PaginationBar } from "@/components/pagination-bar";
 import { SegmentedFilter } from "@/components/segmented-filter";
@@ -71,19 +72,20 @@ export function DriversView({ page, limit, search, status }: DriversViewProps) {
 
   return (
     <div className="px-6 py-8 md:px-8">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Drivers</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Add drivers, keep their details current and control who can log in.</p>
-          <div className="mt-4">
-            <DriverSeatUsage />
-          </div>
+      <PageHeader
+        title="Drivers"
+        text="Add drivers, keep their details current and control who can log in."
+        action={
+          <Button className="h-11 rounded-xl px-5" onClick={openAdd}>
+            <Plus />
+            Add driver
+          </Button>
+        }
+      >
+        <div className="mt-4">
+          <DriverSeatUsage />
         </div>
-        <Button className="h-11 rounded-xl px-5" onClick={openAdd}>
-          <Plus />
-          Add driver
-        </Button>
-      </div>
+      </PageHeader>
 
       <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-lg">

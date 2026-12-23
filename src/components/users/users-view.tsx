@@ -4,6 +4,7 @@ import { Loader2, RotateCw, Search, UsersRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state";
+import { PageHeader } from "@/components/page-header";
 import { PageSizeSelect } from "@/components/page-size-select";
 import { PaginationBar } from "@/components/pagination-bar";
 import { SegmentedFilter } from "@/components/segmented-filter";
@@ -67,8 +68,7 @@ export function UsersView({ page, limit, search, role, access }: UsersViewProps)
 
   return (
     <div className="px-6 py-8 md:px-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Users</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Everyone on FleetNemt. To block or unblock people, open their company.</p>
+      <PageHeader title="Users" text="Everyone on FleetNemt. To block or unblock people, open their company." />
 
       <div className="mt-8 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="relative w-full xl:max-w-md">

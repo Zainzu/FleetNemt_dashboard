@@ -18,7 +18,7 @@ export function DriverSeatUsage() {
     <div className="flex items-center gap-3">
       <div className="h-1.5 w-28 overflow-hidden rounded-full bg-border/70">
         <div
-          className={cn("h-full rounded-full transition-all", full ? "bg-red-500" : "bg-[oklch(0.62_0.19_252)]")}
+          className={cn("h-full rounded-full transition-all", full ? "bg-red-500" : "bg-brand")}
           style={{ width: `${percent}%` }}
         />
       </div>

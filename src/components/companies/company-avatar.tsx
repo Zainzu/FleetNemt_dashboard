@@ -11,7 +11,7 @@ export function CompanyAvatar({ name, className }: { name: string; className?: s
   return (
     <span
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-primary/10 to-[oklch(0.62_0.19_252)]/15 text-sm font-semibold text-primary",
+        "flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-primary/10 to-brand/15 text-sm font-semibold text-primary",
         className,
       )}
     >

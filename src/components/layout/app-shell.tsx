@@ -8,8 +8,8 @@ export function AppShell({ nav, children }: { nav: NavKey; children: React.React
   return (
     <SidebarProvider style={{ "--sidebar-width-icon": "4rem" } as React.CSSProperties}>
       <AppSidebar nav={nav} />
-      <SidebarInset className="min-w-0 bg-[oklch(0.985_0.004_255)]">
-        <AppHeader />
+      <SidebarInset className="min-w-0 bg-canvas">
+        <AppHeader nav={nav} />
         {children}
       </SidebarInset>
     </SidebarProvider>

@@ -1,17 +1,18 @@
 "use client";
 
-import { Building2, Loader2, Lock, Mail, MapPin, Phone, UserRound } from "lucide-react";
+import { Building2, Lock, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
 import { FormField } from "@/components/form/form-field";
 import { InputWithIcon } from "@/components/form/input-with-icon";
 import { PasswordInput } from "@/components/password-input";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRegister } from "@/hooks/auth/use-register";
 import type { RegisterPayload } from "@/types/auth";
+import { AuthHeader } from "./auth-header";
+import { AuthSubmit } from "./auth-submit";
+import { AuthTabs } from "./auth-tabs";
 
-const INPUT = "h-11";
+const INPUT = "h-12 rounded-xl";
 
 export function RegisterForm() {
   const { mutate, isPending, isSuccess } = useRegister();
@@ -23,12 +24,11 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="py-8">
-      <Logo className="mb-8 w-36" />
-      <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Register your company and start managing trips in minutes.</p>
+    <div>
+      <AuthHeader title="Create Your Account">Register your company and start managing your fleet</AuthHeader>
+      <AuthTabs current="register" />
 
-      <form onSubmit={handleSubmit} className="mt-8 grid gap-4">
+      <form onSubmit={handleSubmit} className="mt-6 grid gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField label="First name" htmlFor="firstName">
             <InputWithIcon icon={UserRound}>
@@ -42,17 +42,18 @@ export function RegisterForm() {
           </FormField>
         </div>
 
-        <FormField label="Work email" htmlFor="email">
-          <InputWithIcon icon={Mail}>
-            <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className={INPUT} required />
-          </InputWithIcon>
-        </FormField>
-
-        <FormField label="Phone (optional)" htmlFor="phone">
-          <InputWithIcon icon={Phone}>
-            <Input id="phone" name="phone" type="tel" maxLength={20} autoComplete="tel" placeholder="+1 555 123 4567" className={INPUT} />
-          </InputWithIcon>
-        </FormField>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField label="Work email" htmlFor="email">
+            <InputWithIcon icon={Mail}>
+              <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className={INPUT} required />
+            </InputWithIcon>
+          </FormField>
+          <FormField label="Phone (optional)" htmlFor="phone">
+            <InputWithIcon icon={Phone}>
+              <Input id="phone" name="phone" type="tel" maxLength={20} autoComplete="tel" placeholder="+1 555 123 4567" className={INPUT} />
+            </InputWithIcon>
+          </FormField>
+        </div>
 
         <FormField label="Password" htmlFor="password" hint="At least 8 characters.">
           <InputWithIcon icon={Lock}>
@@ -72,16 +73,15 @@ export function RegisterForm() {
           </InputWithIcon>
         </FormField>
 
-        <Button type="submit" disabled={busy} className="mt-3 h-11 w-full text-sm">
-          {busy && <Loader2 className="size-4 animate-spin" />}
-          {busy ? "Creating account…" : "Create account"}
-        </Button>
+        <AuthSubmit busy={busy} busyLabel="Creating account…">
+          Sign Up
+        </AuthSubmit>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-medium text-primary hover:underline">
-          Sign in
+        <Link href="/login" className="font-semibold text-brand-strong hover:underline">
+          Sign In
         </Link>
       </p>
     </div>

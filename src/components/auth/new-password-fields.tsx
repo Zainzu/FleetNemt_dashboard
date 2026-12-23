@@ -10,12 +10,12 @@ export function NewPasswordFields({ label = "Password" }: { label?: string }) {
     <>
       <FormField label={label} htmlFor="password" hint="At least 8 characters.">
         <InputWithIcon icon={Lock}>
-          <PasswordInput id="password" name="password" minLength={8} maxLength={128} autoComplete="new-password" className="h-11" required />
+          <PasswordInput id="password" name="password" minLength={8} maxLength={128} autoComplete="new-password" className="h-12 rounded-xl" required />
         </InputWithIcon>
       </FormField>
       <FormField label={`Confirm ${label.toLowerCase()}`} htmlFor="confirm">
         <InputWithIcon icon={Lock}>
-          <PasswordInput id="confirm" name="confirm" minLength={8} maxLength={128} autoComplete="new-password" className="h-11" required />
+          <PasswordInput id="confirm" name="confirm" minLength={8} maxLength={128} autoComplete="new-password" className="h-12 rounded-xl" required />
         </InputWithIcon>
       </FormField>
     </>

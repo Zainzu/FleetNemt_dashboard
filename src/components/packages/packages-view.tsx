@@ -3,6 +3,7 @@
 import { PackageOpen, Plus, RotateCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { PageHeader } from "@/components/page-header";
 import { PaginationBar } from "@/components/pagination-bar";
 import { Button } from "@/components/ui/button";
 import { usePackages } from "@/hooks/package/use-packages";
@@ -41,16 +42,16 @@ export function PackagesView({ page, status }: PackagesViewProps) {
 
   return (
     <div className="px-6 py-8 md:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Packages</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Subscription plans companies can choose from.</p>
-        </div>
-        <Button className="h-10 px-4" onClick={() => setDialog({ open: true })}>
-          <Plus />
-          New package
-        </Button>
-      </div>
+      <PageHeader
+        title="Packages"
+        text="Subscription plans companies can choose from."
+        action={
+          <Button className="h-11 rounded-xl px-5" onClick={() => setDialog({ open: true })}>
+            <Plus />
+            New package
+          </Button>
+        }
+      />
 
       <div className="mt-8">
         <PackageStatusFilter value={status} onChange={(next) => setParams({ status: next })} />

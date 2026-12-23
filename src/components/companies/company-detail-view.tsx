@@ -46,7 +46,7 @@ export function CompanyDetailView({ id }: { id: string }) {
               <CompanyAvatar name={company.name} className="size-16 rounded-2xl text-xl" />
               <div className="flex-1">
                 <div className="flex flex-wrap items-center gap-3">
-                  <h1 className="text-2xl font-semibold tracking-tight">{company.name}</h1>
+                  <h1 className="text-3xl font-bold tracking-tight text-primary">{company.name}</h1>
                   <CompanyStatusBadge status={company.status} />
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">Joined {formatDate(company.createdAt)}</p>

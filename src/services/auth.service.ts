@@ -15,8 +15,10 @@ import type {
 } from "@/types/auth";
 
 export const AuthService = {
-  async login(payload: LoginPayload) {
-    const { data } = await api.post<ApiSuccess<LoginResponse>>("/auth/web/login", payload);
+  /** Each login page has its own endpoint, which refuses the other kind of account. */
+  async login(portal: "company" | "admin", payload: LoginPayload) {
+    const path = portal === "admin" ? "/auth/admin/login" : "/auth/web/login";
+    const { data } = await api.post<ApiSuccess<LoginResponse>>(path, payload);
     return data.data;
   },
 

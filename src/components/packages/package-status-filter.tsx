@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { SegmentedFilter } from "@/components/segmented-filter";
 import type { PackageStatus } from "@/types/package";
 
 const OPTIONS: { label: string; value?: PackageStatus }[] = [
@@ -12,27 +12,6 @@ interface PackageStatusFilterProps {
   onChange: (value?: PackageStatus) => void;
 }
 
-export function PackageStatusFilter({ value, onChange }: PackageStatusFilterProps) {
-  return (
-    <div role="tablist" aria-label="Filter by status" className="inline-flex rounded-xl bg-muted p-1">
-      {OPTIONS.map((option) => {
-        const selected = option.value === value;
-        return (
-          <button
-            key={option.label}
-            type="button"
-            role="tab"
-            aria-selected={selected}
-            onClick={() => onChange(option.value)}
-            className={cn(
-              "rounded-lg px-4 py-1.5 text-sm font-medium transition-colors",
-              selected ? "bg-white text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
+export function PackageStatusFilter(props: PackageStatusFilterProps) {
+  return <SegmentedFilter label="Filter by status" options={OPTIONS} {...props} />;
 }

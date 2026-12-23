@@ -1,11 +1,10 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
-import { Button } from "@/components/ui/button";
 import { useAcceptInvitation } from "@/hooks/auth/use-accept-invitation";
 import { NewPasswordFields, readNewPassword } from "./new-password-fields";
+import { AuthHeader } from "./auth-header";
+import { AuthSubmit } from "./auth-submit";
 
 /** Opened from the invitation email. The token is in the URL #fragment, which browsers never send to a server. */
 export function AcceptInvitationForm() {
@@ -20,22 +19,19 @@ export function AcceptInvitationForm() {
   };
 
   return (
-    <div className="py-8">
-      <Logo className="mb-8 w-36" />
-      <h1 className="text-2xl font-semibold tracking-tight">Set your password</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Choose a password to finish setting up your company&apos;s account.</p>
+    <div>
+      <AuthHeader title="Set your password">Choose a password to finish setting up your company&apos;s account.</AuthHeader>
 
       <form onSubmit={handleSubmit} className="mt-8 grid gap-5">
         <NewPasswordFields />
-        <Button type="submit" disabled={busy} className="mt-2 h-11 w-full text-sm">
-          {busy && <Loader2 className="size-4 animate-spin" />}
-          {busy ? "Saving…" : "Set password"}
-        </Button>
+        <AuthSubmit busy={busy} busyLabel="Saving…">
+          Set password
+        </AuthSubmit>
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
         Already set it?{" "}
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link href="/login" className="font-medium text-brand-strong hover:underline">
           Sign in
         </Link>
       </p>

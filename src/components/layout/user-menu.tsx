@@ -38,12 +38,13 @@ export function UserMenu() {
         className="flex items-center gap-3 rounded-full py-1 pr-2 pl-1 outline-none transition-colors hover:bg-accent/70 focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:bg-accent/70"
       >
         <Avatar className="size-9">
-          <AvatarFallback className="bg-primary text-sm font-medium text-primary-foreground">{initials}</AvatarFallback>
+          <AvatarFallback className="bg-linear-to-br from-primary to-brand-strong text-sm font-medium text-primary-foreground">{initials}</AvatarFallback>
         </Avatar>
         <span className="hidden text-left leading-tight sm:block">
           <span className="block text-sm font-medium text-foreground">
             {user.firstName} {user.lastName}
           </span>
+          {!isCompany && <span className="mt-0.5 block text-xs text-muted-foreground">Super Admin</span>}
           {isCompany && (
             <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className={cn("size-1.5 rounded-full", PLAN_DOT[planState])} />

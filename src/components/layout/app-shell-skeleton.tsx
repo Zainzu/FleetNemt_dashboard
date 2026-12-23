@@ -4,22 +4,21 @@ import { Skeleton } from "@/components/ui/skeleton";
 export function AppShellSkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading" className="flex min-h-svh w-full">
-      <aside className="hidden w-64 shrink-0 flex-col border-r bg-white md:flex">
-        <div className="flex h-18 items-center gap-2.5 border-b border-border/60 px-5">
-          <Skeleton className="size-8 rounded-lg" />
-          <Skeleton className="h-5 w-24" />
+      <aside className="hidden w-64 shrink-0 flex-col bg-linear-to-b from-primary to-sidebar md:flex">
+        <div className="flex justify-center border-b border-sidebar-border py-4">
+          <Skeleton className="bg-white/15 h-19 w-38 rounded-xl" />
         </div>
         <div className="space-y-1.5 px-3 pt-6">
           {Array.from({ length: 5 }, (_, i) => (
             <div key={i} className="flex h-11 items-center gap-3 px-3">
-              <Skeleton className="size-5 rounded-md" />
-              <Skeleton className="h-4 w-24" />
+              <Skeleton className="bg-white/15 size-5 rounded-md" />
+              <Skeleton className="bg-white/15 h-4 w-24" />
             </div>
           ))}
         </div>
       </aside>
 
-      <div className="flex flex-1 flex-col bg-[oklch(0.985_0.004_255)]">
+      <div className="flex flex-1 flex-col bg-canvas">
         <header className="flex h-18 items-center justify-between border-b border-border/60 bg-white/80 px-6 md:px-8">
           <Skeleton className="size-9 rounded-lg" />
           <Skeleton className="size-9 rounded-full" />

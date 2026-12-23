@@ -31,7 +31,7 @@ export function ConfirmPurchaseDialog({ plan, replaces, excessDrivers, onClose }
     <Dialog open={!!plan} onOpenChange={(open) => !open && !busy && onClose()}>
       <DialogContent className="gap-0 overflow-hidden rounded-2xl p-0 sm:max-w-md">
         <DialogHeader className="flex-row items-center gap-4 px-7 pt-7">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)] text-white shadow-md shadow-blue-900/20">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-brand text-white shadow-md shadow-blue-900/20">
             <ShieldCheck className="size-6" />
           </span>
           <div className="grid gap-1">

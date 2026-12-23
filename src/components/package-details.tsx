@@ -33,7 +33,7 @@ export function PackageDetails({ pkg, activeDrivers }: PackageDetailsProps) {
                 ? "bg-red-500 shadow-red-900/10"
                 : state === "PAUSED"
                   ? "bg-amber-500 shadow-amber-900/10"
-                  : "bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)] shadow-blue-900/20",
+                  : "bg-linear-to-br from-primary to-brand shadow-blue-900/20",
             )}
           >
             <PackageIcon className="size-6" />

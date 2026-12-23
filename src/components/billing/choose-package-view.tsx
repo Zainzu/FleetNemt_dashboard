@@ -41,7 +41,7 @@ export function ChoosePackageView() {
       )}
       <div className="mx-auto max-w-2xl space-y-6 text-center">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{paused ? "Your subscription is paused" : running ? "Change your plan" : previous ? "Renew your plan" : "Choose your plan"}</h1>
+          <h1 className="text-4xl font-bold tracking-tight text-primary">{paused ? "Your subscription is paused" : running ? "Change your plan" : previous ? "Renew your plan" : "Choose your plan"}</h1>
           {!paused && <p className="mt-2 text-muted-foreground">Pick a package to start managing your fleet and trips.</p>}
         </div>
         {previous && <PreviousPackageNotice pkg={previous} />}
