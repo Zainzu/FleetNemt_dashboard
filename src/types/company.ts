@@ -1,7 +1,7 @@
 import type { CompanyPackage, CurrentPackage } from "./company-package";
 import type { PackageState } from "./package-state";
 
-export type CompanyStatus = "ACTIVE" | "SUSPENDED";
+export type CompanyStatus = "ACTIVE" | "SUSPENDED" | "DEACTIVATED";
 
 interface PackageSummary {
   packageName: string;
@@ -13,11 +13,13 @@ interface PackageSummary {
 export interface CompanyListItem {
   id: string;
   name: string;
+  address: string | null;
   status: CompanyStatus;
   createdAt: string;
   admin: { id: string; firstName: string; lastName: string; email: string; phone: string | null } | null;
   currentPackage: PackageSummary | null;
   packageState: PackageState;
+  activeDrivers: number; // each one uses a package seat
 }
 
 export interface CompanyAdmin {
@@ -30,6 +32,7 @@ export interface CompanyAdmin {
   emailVerifiedAt: string | null;
   lastLoginAt: string | null;
   createdAt: string;
+  invitationPending: boolean; // invited by a super admin, hasn't set a password yet
 }
 
 export interface CompanyDetail {
@@ -42,6 +45,7 @@ export interface CompanyDetail {
   admins: CompanyAdmin[];
   currentPackage: CurrentPackage | null;
   packageState: PackageState;
+  activeDrivers: number;
 }
 
 export interface PackageHistoryItem extends CompanyPackage {
@@ -53,5 +57,33 @@ export interface CompanyListParams {
   page: number;
   limit: number;
   search?: string;
+  status?: CompanyStatus;
   packageState?: PackageState;
+}
+
+export interface UpdateCompanyInput {
+  name: string;
+  address: string;
+}
+
+/** The admin is emailed a link to set their own password. */
+export interface CreateCompanyInput extends UpdateCompanyInput {
+  adminFirstName: string;
+  adminLastName: string;
+  adminEmail: string;
+  adminPhone?: string;
+}
+
+export interface InvitationResult {
+  adminEmail: string;
+  invitationEmailSent: boolean;
+}
+
+export interface CompanyStatusChange {
+  id: string;
+  fromStatus: CompanyStatus;
+  toStatus: CompanyStatus;
+  reason: string | null;
+  createdAt: string;
+  changedBy: { id: string; firstName: string; lastName: string };
 }

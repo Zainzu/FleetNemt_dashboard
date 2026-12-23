@@ -4,8 +4,9 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { CompanyAdmin } from "@/types/company";
 import { DetailCard } from "./detail-card";
+import { ResendInvitationButton } from "./resend-invitation-button";
 
-export function CompanyAdminsCard({ admins }: { admins: CompanyAdmin[] }) {
+export function CompanyAdminsCard({ companyId, admins }: { companyId: string; admins: CompanyAdmin[] }) {
   return (
     <DetailCard title={admins.length > 1 ? `Admins (${admins.length})` : "Company admin"}>
       {admins.length === 0 ? (
@@ -25,7 +26,9 @@ export function CompanyAdminsCard({ admins }: { admins: CompanyAdmin[] }) {
                     {a.firstName} {a.lastName}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {a.emailVerifiedAt ? (
+                    {a.invitationPending ? (
+                      <Pill className="bg-amber-50 text-amber-700 ring-amber-600/15">Invitation pending</Pill>
+                    ) : a.emailVerifiedAt ? (
                       <Pill className="bg-emerald-50 text-emerald-700 ring-emerald-600/15">
                         <BadgeCheck className="size-3.5" />
                         Verified
@@ -40,6 +43,7 @@ export function CompanyAdminsCard({ admins }: { admins: CompanyAdmin[] }) {
                       </Pill>
                     )}
                   </div>
+                  {a.invitationPending && <ResendInvitationButton companyId={companyId} />}
                 </div>
               </div>
 

@@ -15,11 +15,12 @@ import {
 import { formatDate } from "@/lib/format";
 import type { CompanyListItem } from "@/types/company";
 import { CompanyAvatar } from "./company-avatar";
+import { CompanyFormDialog } from "./company-form-dialog";
 import { CompanyRowActions } from "./company-row-actions";
 import { CompanyStatusBadge } from "./company-status-badge";
 import {
   CompanyStatusDialog,
-  type StatusTarget,
+  type StatusRequest,
 } from "./company-status-dialog";
 
 export const COMPANY_COLUMNS = [
@@ -38,7 +39,8 @@ export function CompaniesTable({
   companies: CompanyListItem[];
 }) {
   const router = useRouter();
-  const [statusTarget, setStatusTarget] = useState<StatusTarget | null>(null);
+  const [request, setRequest] = useState<StatusRequest | null>(null);
+  const [editing, setEditing] = useState<CompanyListItem | null>(null);
 
   return (
     <>
@@ -103,6 +105,10 @@ export function CompaniesTable({
                         Previous package
                       </p>
                     )}
+                    <DriverUsage
+                      used={c.activeDrivers}
+                      max={c.currentPackage.maxDrivers}
+                    />
                   </div>
                 ) : (
                   <span className="text-sm text-muted-foreground">
@@ -138,7 +144,8 @@ export function CompaniesTable({
               <TableCell className="py-4 pr-6 text-right">
                 <CompanyRowActions
                   company={c}
-                  onChangeStatus={setStatusTarget}
+                  onEdit={setEditing}
+                  onChangeStatus={setRequest}
                 />
               </TableCell>
             </TableRow>
@@ -146,10 +153,33 @@ export function CompaniesTable({
         </TableBody>
       </Table>
       <CompanyStatusDialog
-        company={statusTarget}
-        onClose={() => setStatusTarget(null)}
+        request={request}
+        onClose={() => setRequest(null)}
       />
+      {editing && (
+        <CompanyFormDialog
+          open
+          onOpenChange={() => setEditing(null)}
+          company={editing}
+        />
+      )}
     </>
+  );
+}
+
+/** "3 of 5 drivers", red when the company has more active drivers than its package allows. */
+function DriverUsage({ used, max }: { used: number; max: number }) {
+  const over = used > max;
+  return (
+    <p
+      className={
+        over
+          ? "mt-0.5 text-xs font-medium text-red-600"
+          : "mt-0.5 text-xs text-muted-foreground"
+      }
+    >
+      {used} of {max} drivers{over && " · over limit"}
+    </p>
   );
 }
 

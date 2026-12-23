@@ -1,11 +1,16 @@
 import { api } from "@/lib/api/client";
 import type { ApiSuccess } from "@/types/api";
 import type {
+  AcceptInvitationPayload,
+  ChangePasswordPayload,
   LoginPayload,
   LoginResponse,
   RegisterPayload,
+  ResetPasswordPayload,
   TokenResponse,
+  UpdateProfilePayload,
   User,
+  UserRole,
   VerifyEmailPayload,
 } from "@/types/auth";
 
@@ -38,6 +43,33 @@ export const AuthService = {
   // Also logs the user in: returns tokens + user and sets the refresh cookie.
   async verifyEmail(payload: VerifyEmailPayload) {
     const { data } = await api.post<ApiSuccess<LoginResponse>>("/auth/verify-email", payload);
+    return data.data;
+  },
+
+  // An invited company admin sets their password; also logs them in.
+  async acceptInvitation(payload: AcceptInvitationPayload) {
+    const { data } = await api.post<ApiSuccess<LoginResponse>>("/auth/accept-invitation", payload);
+    return data.data;
+  },
+
+  // Succeeds whether or not the account exists.
+  async forgotPassword(email: string) {
+    await api.post("/auth/forgot-password", { email });
+  },
+
+  /** Doesn't log in. Returns whose password it was: drivers continue in their app. */
+  async resetPassword(payload: ResetPasswordPayload) {
+    const { data } = await api.post<ApiSuccess<{ role: UserRole }>>("/auth/reset-password", payload);
+    return data.data;
+  },
+
+  /** Signs out the user's other devices. */
+  async changePassword(payload: ChangePasswordPayload) {
+    await api.post("/auth/change-password", payload);
+  },
+
+  async updateProfile(payload: UpdateProfilePayload) {
+    const { data } = await api.patch<ApiSuccess<User>>("/auth/me", payload);
     return data.data;
   },
 

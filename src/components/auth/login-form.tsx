@@ -34,7 +34,12 @@ export function LoginForm() {
           <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@company.com" className="h-11" required />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="password">Password</Label>
+          <div className="flex items-center justify-between">
+            <Label htmlFor="password">Password</Label>
+            <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
+              Forgot password?
+            </Link>
+          </div>
           <PasswordInput id="password" name="password" autoComplete="current-password" placeholder="••••••••" className="h-11" required />
         </div>
         <Button type="submit" disabled={busy} className="mt-2 h-11 w-full text-sm">

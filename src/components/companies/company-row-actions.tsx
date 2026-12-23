@@ -1,6 +1,6 @@
 "use client";
 
-import { Ban, CircleCheck, Eye, MoreHorizontal } from "lucide-react";
+import { Eye, MoreHorizontal, Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -9,17 +9,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import type { StatusTarget } from "./company-status-dialog";
+import { COMPANY_STATUS, NEXT_STATUSES } from "@/lib/company-status";
+import type { CompanyListItem } from "@/types/company";
+import type { StatusRequest } from "./company-status-dialog";
 
 interface CompanyRowActionsProps {
-  company: StatusTarget;
-  onChangeStatus: (company: StatusTarget) => void;
+  company: CompanyListItem;
+  onEdit: (company: CompanyListItem) => void;
+  onChangeStatus: (request: StatusRequest) => void;
 }
 
 /** "…" menu at the end of a company row. Clicks here don't open the row. */
-export function CompanyRowActions({ company, onChangeStatus }: CompanyRowActionsProps) {
+export function CompanyRowActions({ company, onEdit, onChangeStatus }: CompanyRowActionsProps) {
   const router = useRouter();
-  const suspending = company.status === "ACTIVE";
 
   return (
     <div onClick={(e) => e.stopPropagation()}>
@@ -35,18 +37,28 @@ export function CompanyRowActions({ company, onChangeStatus }: CompanyRowActions
             <Eye />
             View details
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className={
-              suspending
-                ? "h-10 gap-2.5 rounded-lg px-3 text-red-600 focus:bg-red-50 focus:text-red-700 [&_svg]:text-red-600"
-                : "h-10 gap-2.5 rounded-lg px-3 text-emerald-700 focus:bg-emerald-50 focus:text-emerald-800 [&_svg]:text-emerald-700"
-            }
-            onClick={() => onChangeStatus(company)}
-          >
-            {suspending ? <Ban /> : <CircleCheck />}
-            {suspending ? "Suspend company" : "Reactivate company"}
+          <DropdownMenuItem className="h-10 gap-2.5 rounded-lg px-3" onClick={() => onEdit(company)}>
+            <Pencil />
+            Edit details
           </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          {NEXT_STATUSES[company.status].map((next) => {
+            const { action, icon: Icon } = COMPANY_STATUS[next];
+            return (
+              <DropdownMenuItem
+                key={next}
+                className={
+                  next === "ACTIVE"
+                    ? "h-10 gap-2.5 rounded-lg px-3 text-emerald-700 focus:bg-emerald-50 focus:text-emerald-800 [&_svg]:text-emerald-700"
+                    : "h-10 gap-2.5 rounded-lg px-3 text-red-600 focus:bg-red-50 focus:text-red-700 [&_svg]:text-red-600"
+                }
+                onClick={() => onChangeStatus({ id: company.id, name: company.name, next })}
+              >
+                <Icon />
+                {action} company
+              </DropdownMenuItem>
+            );
+          })}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

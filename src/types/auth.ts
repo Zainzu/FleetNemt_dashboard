@@ -39,6 +39,24 @@ export interface RegisterPayload {
   companyAddress: string;
 }
 
+export interface AcceptInvitationPayload {
+  token: string;
+  password: string;
+}
+
+export type ResetPasswordPayload = AcceptInvitationPayload;
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface UpdateProfilePayload {
+  firstName: string;
+  lastName: string;
+  phone: string; // empty removes it
+}
+
 export interface VerifyEmailPayload {
   email: string;
   code: string;

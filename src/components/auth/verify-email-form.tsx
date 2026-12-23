@@ -21,6 +21,7 @@ export function VerifyEmailForm() {
   const secondsLeft = useSecondsLeft(pending?.resendAt ?? 0);
 
   const verify = useVerifyEmail();
+  const verifying = verify.isPending || verify.isSuccess; // stay busy until the redirect lands
   const resend = useResendCode((wait) => {
     if (!pending) return;
     pendingVerification.start(pending.email, wait);
@@ -71,9 +72,9 @@ export function VerifyEmailForm() {
           </InputOTPGroup>
         </InputOTP>
 
-        <Button type="submit" disabled={code.length < CODE_LENGTH || verify.isPending} className="h-11 w-full text-sm">
-          {verify.isPending && <Loader2 className="size-4 animate-spin" />}
-          {verify.isPending ? "Verifying…" : "Verify email"}
+        <Button type="submit" disabled={code.length < CODE_LENGTH || verifying} className="h-11 w-full text-sm">
+          {verifying && <Loader2 className="size-4 animate-spin" />}
+          {verifying ? "Verifying…" : "Verify email"}
         </Button>
       </form>
 

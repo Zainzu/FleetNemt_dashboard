@@ -10,6 +10,10 @@ export interface CompanyPackage {
   endsAt: string;
 }
 
+export interface PurchasedPackage extends CompanyPackage {
+  deactivatedDrivers: number; // drivers that didn't fit, after buying a smaller package once expired
+}
+
 /** The company's current package, from /auth/me. */
 export interface CurrentPackage extends CompanyPackage {
   isActive: boolean;

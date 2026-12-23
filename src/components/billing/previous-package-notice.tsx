@@ -31,7 +31,7 @@ export function PreviousPackageNotice({ pkg }: { pkg: CurrentPackage }) {
         </p>
         <p className={cn("mt-0.5", active ? "text-emerald-800/80" : "text-red-800/80")}>
           {active
-            ? `It will expire on ${date}. Renew or switch plans anytime.`
+            ? `It will expire on ${date}. You can switch to another plan anytime.`
             : `It ended on ${date}. Choose a plan below to get back to your dashboard.`}
         </p>
       </div>

@@ -10,8 +10,9 @@ import { formatDate } from "@/lib/format";
 import { CompanyAdminsCard } from "./company-admins-card";
 import { CompanyAvatar } from "./company-avatar";
 import { CompanyDetailSkeleton } from "./company-detail-skeleton";
-import { CompanyStatusAction } from "./company-status-action";
+import { CompanyHeaderActions } from "./company-header-actions";
 import { CompanyStatusBadge } from "./company-status-badge";
+import { CompanyStatusHistoryCard } from "./company-status-history-card";
 import { CurrentPackageCard } from "./current-package-card";
 import { DetailCard, DetailRow } from "./detail-card";
 import { PackageHistoryCard } from "./package-history-card";
@@ -49,7 +50,7 @@ export function CompanyDetailView({ id }: { id: string }) {
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">Joined {formatDate(company.createdAt)}</p>
               </div>
-              <CompanyStatusAction company={company} />
+              <CompanyHeaderActions company={company} />
             </header>
 
             <div className="grid gap-6 lg:grid-cols-3">
@@ -74,8 +75,9 @@ export function CompanyDetailView({ id }: { id: string }) {
               </DetailCard>
             </div>
 
-            <CompanyAdminsCard admins={company.admins} />
+            <CompanyAdminsCard companyId={company.id} admins={company.admins} />
             <PackageHistoryCard companyId={company.id} />
+            <CompanyStatusHistoryCard companyId={company.id} />
           </div>
         )}
       </div>

@@ -9,9 +9,10 @@ export function useUpdateCompanyStatus() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, status }: { id: string; status: CompanyStatus }) => CompanyService.updateStatus(id, status),
+    mutationFn: ({ id, status, reason }: { id: string; status: CompanyStatus; reason?: string }) =>
+      CompanyService.updateStatus(id, status, reason),
     onSuccess: (company) => {
-      toast.success(`${company.name} ${company.status === "ACTIVE" ? "reactivated" : "suspended"}`);
+      toast.success(`${company.name} ${company.status === "ACTIVE" ? "reactivated" : company.status.toLowerCase()}`);
       return queryClient.invalidateQueries({ queryKey: companyKeys.all });
     },
     onError: (error) => toast.error(getErrorMessage(error)),

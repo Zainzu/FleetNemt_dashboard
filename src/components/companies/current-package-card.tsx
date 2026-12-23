@@ -9,6 +9,7 @@ import { DetailCard } from "./detail-card";
 export function CurrentPackageCard({ company }: { company: CompanyDetail }) {
   const pkg = company.currentPackage;
   const expired = company.packageState === "EXPIRED";
+  const overLimit = !!pkg && company.activeDrivers > pkg.maxDrivers;
 
   return (
     <DetailCard className="lg:col-span-2" title={expired ? "Previous package" : "Current package"} action={<PackageStateBadge state={company.packageState} />}>
@@ -38,7 +39,12 @@ export function CurrentPackageCard({ company }: { company: CompanyDetail }) {
           </div>
 
           <dl className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Stat icon={Users} label="Drivers" value={`Up to ${pkg.maxDrivers}`} />
+            <Stat
+              icon={Users}
+              label={overLimit ? "Active drivers · over limit" : "Active drivers"}
+              value={`${company.activeDrivers} of ${pkg.maxDrivers}`}
+              danger={overLimit}
+            />
             <Stat icon={CalendarDays} label="Started" value={formatDate(pkg.startsAt)} />
             <Stat icon={CalendarDays} label={expired ? "Expired" : "Expires"} value={formatDate(pkg.endsAt)} danger={expired} />
           </dl>
