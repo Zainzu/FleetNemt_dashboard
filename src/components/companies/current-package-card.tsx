@@ -1,74 +1,56 @@
-import { CalendarDays, Package as PackageIcon, Users } from "lucide-react";
+"use client";
+
+import { Package as PackageIcon, PackagePlus } from "lucide-react";
+import { useState } from "react";
 import { EmptyState } from "@/components/empty-state";
+import { PackageDetails } from "@/components/package-details";
 import { PackageStateBadge } from "@/components/package-state-badge";
-import { formatDate, formatPrice } from "@/lib/format";
+import { Button } from "@/components/ui/button";
+import { NEXT_ACTIONS, SUBSCRIPTION_ACTION } from "@/lib/subscription-action";
 import { cn } from "@/lib/utils";
-import type { CompanyDetail } from "@/types/company";
+import type { CompanyDetail, SubscriptionAction } from "@/types/company";
+import { ActivatePackageDialog } from "./activate-package-dialog";
 import { DetailCard } from "./detail-card";
+import { SubscriptionDialog } from "./subscription-dialog";
 
+/** The company's package, with everything a super admin can do to it. */
 export function CurrentPackageCard({ company }: { company: CompanyDetail }) {
-  const pkg = company.currentPackage;
-  const expired = company.packageState === "EXPIRED";
-  const overLimit = !!pkg && company.activeDrivers > pkg.maxDrivers;
+  const { currentPackage: pkg, packageState: state } = company;
+  const [action, setAction] = useState<SubscriptionAction | null>(null);
+  const [activating, setActivating] = useState(false);
+  const ended = state === "EXPIRED" || state === "CANCELLED";
 
   return (
-    <DetailCard className="lg:col-span-2" title={expired ? "Previous package" : "Current package"} action={<PackageStateBadge state={company.packageState} />}>
-      {!pkg ? (
-        <EmptyState icon={PackageIcon} title="No package yet" text="This company hasn't bought a package." />
+    <DetailCard className="lg:col-span-2" title={ended ? "Previous package" : "Current package"} action={<PackageStateBadge state={state} />}>
+      {pkg ? (
+        <PackageDetails pkg={pkg} activeDrivers={company.activeDrivers} />
       ) : (
-        <div className="p-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <span
-                className={cn(
-                  "flex size-12 items-center justify-center rounded-2xl text-white shadow-md",
-                  expired ? "bg-red-500 shadow-red-900/10" : "bg-linear-to-br from-primary to-[oklch(0.62_0.19_252)] shadow-blue-900/20",
-                )}
-              >
-                <PackageIcon className="size-6" />
-              </span>
-              <div>
-                <p className="text-xl font-semibold tracking-tight">{pkg.packageName}</p>
-                <p className="text-sm text-muted-foreground">Bought {formatDate(pkg.startsAt)}</p>
-              </div>
-            </div>
-            <p className="flex items-baseline gap-1.5">
-              <span className="text-3xl font-bold tracking-tight">{formatPrice(pkg.priceCents)}</span>
-              <span className="text-sm text-muted-foreground">/ {pkg.durationDays} days</span>
-            </p>
-          </div>
-
-          <dl className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Stat
-              icon={Users}
-              label={overLimit ? "Active drivers · over limit" : "Active drivers"}
-              value={`${company.activeDrivers} of ${pkg.maxDrivers}`}
-              danger={overLimit}
-            />
-            <Stat icon={CalendarDays} label="Started" value={formatDate(pkg.startsAt)} />
-            <Stat icon={CalendarDays} label={expired ? "Expired" : "Expires"} value={formatDate(pkg.endsAt)} danger={expired} />
-          </dl>
-        </div>
+        <EmptyState icon={PackageIcon} title="No package yet" text="The company can choose one, or you can activate one for it." />
       )}
+
+      <div className="flex flex-wrap gap-2 border-t border-border/60 px-6 py-4">
+        {NEXT_ACTIONS[state].map((next) => {
+          const { label, icon: Icon } = SUBSCRIPTION_ACTION[next];
+          return (
+            <Button
+              key={next}
+              variant="outline"
+              onClick={() => setAction(next)}
+              className={cn("h-10 rounded-xl px-4", next === "CANCELLED" && "border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700")}
+            >
+              <Icon />
+              {label}
+            </Button>
+          );
+        })}
+        <Button variant="outline" className="h-10 rounded-xl px-4" onClick={() => setActivating(true)}>
+          <PackagePlus />
+          {state === "ACTIVE" || state === "PAUSED" ? "Change package" : "Activate package"}
+        </Button>
+      </div>
+
+      <SubscriptionDialog company={company} action={action} onClose={() => setAction(null)} />
+      <ActivatePackageDialog company={company} open={activating} onClose={() => setActivating(false)} />
     </DetailCard>
-  );
-}
-
-interface StatProps {
-  icon: typeof Users;
-  label: string;
-  value: string;
-  danger?: boolean;
-}
-
-function Stat({ icon: Icon, label, value, danger }: StatProps) {
-  return (
-    <div className={cn("rounded-xl border p-4", danger ? "border-red-200 bg-red-50/60" : "border-border/60 bg-muted/30")}>
-      <dt className={cn("flex items-center gap-2 text-xs", danger ? "text-red-600" : "text-muted-foreground")}>
-        <Icon className="size-3.5" />
-        {label}
-      </dt>
-      <dd className={cn("mt-1.5 text-sm font-semibold", danger && "text-red-700")}>{value}</dd>
-    </div>
   );
 }

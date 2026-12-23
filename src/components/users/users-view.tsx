@@ -29,6 +29,7 @@ const ACCESS_FILTERS: { label: string; value: UserAccess }[] = [
   { label: "Not verified", value: "PENDING" },
   { label: "Inactive", value: "DEACTIVATED" },
   { label: "Company blocked", value: "COMPANY_BLOCKED" },
+  { label: "No subscription", value: "NO_SUBSCRIPTION" },
 ];
 
 interface UsersViewProps {

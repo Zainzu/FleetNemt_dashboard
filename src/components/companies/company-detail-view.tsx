@@ -16,6 +16,7 @@ import { CompanyStatusHistoryCard } from "./company-status-history-card";
 import { CurrentPackageCard } from "./current-package-card";
 import { DetailCard, DetailRow } from "./detail-card";
 import { PackageHistoryCard } from "./package-history-card";
+import { SubscriptionHistoryCard } from "./subscription-history-card";
 
 export function CompanyDetailView({ id }: { id: string }) {
   const { data: company, isPending, isError, error, refetch } = useCompany(id);
@@ -77,6 +78,7 @@ export function CompanyDetailView({ id }: { id: string }) {
 
             <CompanyAdminsCard companyId={company.id} admins={company.admins} />
             <PackageHistoryCard companyId={company.id} />
+            <SubscriptionHistoryCard companyId={company.id} />
             <CompanyStatusHistoryCard companyId={company.id} />
           </div>
         )}

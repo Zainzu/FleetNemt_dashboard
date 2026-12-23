@@ -6,8 +6,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useActiveDrivers } from "@/hooks/company-package/use-active-drivers";
 import { usePlans } from "@/hooks/company-package/use-plans";
-import { hasActivePackage } from "@/lib/auth/has-active-package";
+import { useFreshProfile } from "@/hooks/auth/use-fresh-profile";
 import { ROLE_HOME } from "@/lib/auth/role-home";
+import { stateOfPackage } from "@/lib/package-state";
 import { useAuthStore } from "@/store/auth-store";
 import type { PlanOption } from "@/types/company-package";
 import { ConfirmPurchaseDialog } from "./confirm-purchase-dialog";
@@ -19,7 +20,10 @@ const GRID = "mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3";
 
 export function ChoosePackageView() {
   const previous = useAuthStore((s) => s.user?.currentPackage);
-  const running = useAuthStore((s) => !!s.user && hasActivePackage(s.user));
+  const state = stateOfPackage(previous);
+  const running = state === "ACTIVE";
+  const paused = state === "PAUSED"; // only a super admin can end a pause, so no plans to pick
+  useFreshProfile();
   const plans = usePlans();
   const drivers = useActiveDrivers(); // needed too: it decides which plans fit
   const [selected, setSelected] = useState<PlanOption | null>(null);
@@ -37,13 +41,13 @@ export function ChoosePackageView() {
       )}
       <div className="mx-auto max-w-2xl space-y-6 text-center">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">{running ? "Change your plan" : previous ? "Renew your plan" : "Choose your plan"}</h1>
-          <p className="mt-2 text-muted-foreground">Pick a package to start managing your fleet and trips.</p>
+          <h1 className="text-3xl font-semibold tracking-tight">{paused ? "Your subscription is paused" : running ? "Change your plan" : previous ? "Renew your plan" : "Choose your plan"}</h1>
+          {!paused && <p className="mt-2 text-muted-foreground">Pick a package to start managing your fleet and trips.</p>}
         </div>
         {previous && <PreviousPackageNotice pkg={previous} />}
       </div>
 
-      {plans.isPending || drivers.isPending ? (
+      {paused ? null : plans.isPending || drivers.isPending ? (
         <div className={GRID}>
           {[0, 1, 2].map((i) => (
             <PlanCardSkeleton key={i} />

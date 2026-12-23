@@ -17,6 +17,8 @@ const COLUMNS = ["Package", "Drivers", "Price", "Duration", "Started", "Ends", "
 
 const STATE_STYLE: Record<HistoryState, { label: string; className: string }> = {
   ACTIVE: { label: "Active", className: "bg-emerald-50 text-emerald-700 ring-emerald-600/15" },
+  PAUSED: { label: "Paused", className: "bg-amber-50 text-amber-800 ring-amber-600/20" },
+  CANCELLED: { label: "Cancelled", className: "bg-red-50 text-red-700 ring-red-600/15" },
   EXPIRED: { label: "Expired", className: "bg-red-50 text-red-700 ring-red-600/15" },
   PAST: { label: "Replaced", className: "bg-muted text-muted-foreground ring-border" },
 };

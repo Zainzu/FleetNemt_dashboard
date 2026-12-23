@@ -8,6 +8,8 @@ export interface CompanyPackage {
   priceCents: number;
   startsAt: string;
   endsAt: string;
+  pausedAt: string | null; // set while paused by a super admin
+  cancelledAt: string | null; // ended early by a super admin
 }
 
 export interface PurchasedPackage extends CompanyPackage {
@@ -15,9 +17,7 @@ export interface PurchasedPackage extends CompanyPackage {
 }
 
 /** The company's current package, from /auth/me. */
-export interface CurrentPackage extends CompanyPackage {
-  isActive: boolean;
-}
+export type CurrentPackage = CompanyPackage;
 
 /** A package a company can buy (GET /packages/active). */
 export interface PlanOption {

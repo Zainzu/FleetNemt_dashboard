@@ -1,5 +1,4 @@
 import type { User } from "@/types/auth";
+import { packageStateOf } from "./package-state-of";
 
-/** Checks endsAt against now, so a package that runs out mid-session counts as expired. */
-export const hasActivePackage = (user: User) =>
-  !!user.currentPackage && new Date(user.currentPackage.endsAt).getTime() > Date.now();
+export const hasActivePackage = (user: User) => packageStateOf(user) === "ACTIVE";

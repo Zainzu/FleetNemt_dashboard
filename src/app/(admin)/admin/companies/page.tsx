@@ -7,7 +7,7 @@ import type { PackageState } from "@/types/package-state";
 export const metadata: Metadata = { title: "Companies" };
 
 const STATUSES: CompanyStatus[] = ["ACTIVE", "SUSPENDED", "DEACTIVATED"];
-const STATES: PackageState[] = ["ACTIVE", "EXPIRED", "NONE"];
+const STATES: PackageState[] = ["ACTIVE", "PAUSED", "EXPIRED", "CANCELLED", "NONE"];
 
 export default async function CompaniesPage({ searchParams }: PageProps<"/admin/companies">) {
   const { page, limit, search, status, packageState } = await searchParams;

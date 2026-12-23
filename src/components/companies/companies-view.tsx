@@ -22,7 +22,9 @@ import { CompanyFormDialog } from "./company-form-dialog";
 const FILTERS: { label: string; value?: PackageState }[] = [
   { label: "All" },
   { label: "Active", value: "ACTIVE" },
+  { label: "Paused", value: "PAUSED" },
   { label: "Expired", value: "EXPIRED" },
+  { label: "Cancelled", value: "CANCELLED" },
   { label: "No package", value: "NONE" },
 ];
 

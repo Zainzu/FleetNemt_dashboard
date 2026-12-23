@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
 import type { CompanyListItem } from "@/types/company";
+import type { PackageState } from "@/types/package-state";
 import { CompanyAvatar } from "./company-avatar";
 import { CompanyFormDialog } from "./company-form-dialog";
 import { CompanyRowActions } from "./company-row-actions";
@@ -22,6 +23,8 @@ import {
   CompanyStatusDialog,
   type StatusRequest,
 } from "./company-status-dialog";
+
+const ENDED: PackageState[] = ["EXPIRED", "CANCELLED"];
 
 export const COMPANY_COLUMNS = [
   "Company",
@@ -93,14 +96,14 @@ export function CompaniesTable({
                   <div>
                     <p
                       className={
-                        c.packageState === "EXPIRED"
+                        ENDED.includes(c.packageState)
                           ? "font-medium text-muted-foreground"
                           : "font-medium"
                       }
                     >
                       {c.currentPackage.packageName}
                     </p>
-                    {c.packageState === "EXPIRED" && (
+                    {ENDED.includes(c.packageState) && (
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         Previous package
                       </p>
@@ -121,12 +124,12 @@ export function CompaniesTable({
                 {c.currentPackage ? (
                   <span
                     className={
-                      c.packageState === "EXPIRED"
+                      ENDED.includes(c.packageState)
                         ? "text-sm font-medium text-red-600"
                         : "text-sm"
                     }
                   >
-                    {formatDate(c.currentPackage.endsAt)}
+                    {formatDate(c.currentPackage.cancelledAt ?? c.currentPackage.endsAt)}
                   </span>
                 ) : (
                   <span className="text-muted-foreground">—</span>

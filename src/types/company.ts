@@ -8,6 +8,8 @@ interface PackageSummary {
   maxDrivers: number;
   startsAt: string;
   endsAt: string;
+  pausedAt: string | null;
+  cancelledAt: string | null;
 }
 
 export interface CompanyListItem {
@@ -77,6 +79,26 @@ export interface CreateCompanyInput extends UpdateCompanyInput {
 export interface InvitationResult {
   adminEmail: string;
   invitationEmailSent: boolean;
+}
+
+/** What a super admin can do to a company's current package. */
+export type SubscriptionAction = "EXTENDED" | "PAUSED" | "RESUMED" | "CANCELLED";
+
+export interface UpdateSubscriptionInput {
+  action: SubscriptionAction;
+  days?: number; // EXTENDED only
+  reason?: string;
+}
+
+export interface SubscriptionChange {
+  id: string;
+  action: SubscriptionAction | "ACTIVATED";
+  days: number | null;
+  endsAt: string; // the end date after the change
+  reason: string | null;
+  createdAt: string;
+  packageName: string;
+  changedBy: { id: string; firstName: string; lastName: string };
 }
 
 export interface CompanyStatusChange {

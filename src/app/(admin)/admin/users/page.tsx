@@ -7,7 +7,7 @@ import type { UserAccess } from "@/types/user";
 export const metadata: Metadata = { title: "Users" };
 
 const ROLES: UserRole[] = ["SUPER_ADMIN", "COMPANY_ADMIN", "DRIVER"];
-const ACCESS: UserAccess[] = ["ACTIVE", "PENDING", "DEACTIVATED", "COMPANY_BLOCKED"];
+const ACCESS: UserAccess[] = ["ACTIVE", "PENDING", "DEACTIVATED", "COMPANY_BLOCKED", "NO_SUBSCRIPTION"];
 
 export default async function UsersPage({ searchParams }: PageProps<"/admin/users">) {
   const { page, limit, search, role, access } = await searchParams;

@@ -9,8 +9,11 @@ import type {
   CreateCompanyInput,
   InvitationResult,
   PackageHistoryItem,
+  SubscriptionChange,
   UpdateCompanyInput,
+  UpdateSubscriptionInput,
 } from "@/types/company";
+import type { PurchasedPackage } from "@/types/company-package";
 
 export const CompanyService = {
   async list(params: CompanyListParams) {
@@ -25,6 +28,22 @@ export const CompanyService = {
 
   async packageHistory(id: string, params: { page: number; limit: number }) {
     const { data } = await api.get<ApiPaginated<PackageHistoryItem>>(`/companies/${id}/packages`, { params });
+    return { items: data.data, meta: data.meta };
+  },
+
+  /** Starts a package for the company now and replaces the one it has. */
+  async activatePackage(id: string, packageId: string) {
+    const { data } = await api.post<ApiSuccess<PurchasedPackage>>(`/companies/${id}/packages`, { packageId });
+    return data.data;
+  },
+
+  /** Extends, pauses, resumes or cancels the company's current package. */
+  async updateSubscription(id: string, input: UpdateSubscriptionInput) {
+    await api.patch(`/companies/${id}/subscription`, input);
+  },
+
+  async subscriptionHistory(id: string, params: { page: number; limit: number }) {
+    const { data } = await api.get<ApiPaginated<SubscriptionChange>>(`/companies/${id}/subscription-history`, { params });
     return { items: data.data, meta: data.meta };
   },
 

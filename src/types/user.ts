@@ -2,7 +2,7 @@ import type { UserRole } from "./auth";
 import type { CompanyStatus } from "./company";
 
 /** Whether a user can log in, and if not, why. */
-export type UserAccess = "ACTIVE" | "PENDING" | "DEACTIVATED" | "COMPANY_BLOCKED";
+export type UserAccess = "ACTIVE" | "PENDING" | "DEACTIVATED" | "COMPANY_BLOCKED" | "NO_SUBSCRIPTION";
 
 export interface UserListItem {
   id: string;

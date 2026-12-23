@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
 import { UserPlanSummary } from "./user-plan-summary";
 
-const PLAN_DOT = { ACTIVE: "bg-emerald-500", EXPIRED: "bg-red-500", NONE: "bg-muted-foreground/50" };
+const PLAN_DOT = { ACTIVE: "bg-emerald-500", PAUSED: "bg-amber-500", EXPIRED: "bg-red-500", CANCELLED: "bg-red-500", NONE: "bg-muted-foreground/50" };
 
 export function UserMenu() {
   const user = useAuthStore((s) => s.user);
@@ -48,7 +48,9 @@ export function UserMenu() {
             <span className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
               <span className={cn("size-1.5 rounded-full", PLAN_DOT[planState])} />
               {user.currentPackage?.packageName ?? "No plan"}
+              {planState === "PAUSED" && <span className="text-amber-700">· Paused</span>}
               {planState === "EXPIRED" && <span className="text-red-600">· Expired</span>}
+              {planState === "CANCELLED" && <span className="text-red-600">· Cancelled</span>}
             </span>
           )}
         </span>

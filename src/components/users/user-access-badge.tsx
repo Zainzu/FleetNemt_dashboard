@@ -6,6 +6,7 @@ import type { UserListItem } from "@/types/user";
 const ACCESS = {
   ACTIVE: { label: "Active", badge: "bg-emerald-50 text-emerald-700" },
   PENDING: { label: "Not verified", badge: "bg-amber-50 text-amber-800" },
+  NO_SUBSCRIPTION: { label: "No subscription", badge: "bg-red-50 text-red-700" },
   DEACTIVATED: { label: "Inactive", badge: "bg-muted text-muted-foreground" },
 };
 
