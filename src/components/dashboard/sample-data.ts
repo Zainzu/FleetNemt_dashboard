@@ -1,5 +1,8 @@
+import { Check, MapPin } from "lucide-react";
+import type { TimelineItem } from "./timeline";
+
 /**
- * Made-up numbers for the dashboard cards whose features (vehicles, trips, tracking, submissions)
+ * Made-up numbers for the dashboard cards whose features (trips, tracking, submissions)
  * don't exist yet. Every card using them carries a "Sample" tag. Swap each for its API when that's built.
  */
 export const RANGES = [
@@ -15,17 +18,11 @@ interface Stat {
   change: number; // percent against the period before
 }
 
-export const STATS: Record<Range, { vehicles: Stat; trips: Stat; tasks: Stat }> = {
-  "7": { vehicles: { value: 48, change: 2 }, trips: { value: 296, change: 4 }, tasks: { value: 281, change: 5 } },
-  "30": { vehicles: { value: 48, change: 12 }, trips: { value: 1248, change: 15 }, tasks: { value: 1180, change: 14 } },
-  "90": { vehicles: { value: 48, change: 20 }, trips: { value: 3610, change: 22 }, tasks: { value: 3402, change: 21 } },
+export const STATS: Record<Range, { trips: Stat; tasks: Stat }> = {
+  "7": { trips: { value: 296, change: 4 }, tasks: { value: 281, change: 5 } },
+  "30": { trips: { value: 1248, change: 15 }, tasks: { value: 1180, change: 14 } },
+  "90": { trips: { value: 3610, change: 22 }, tasks: { value: 3402, change: 21 } },
 };
-
-export const FLEET = [
-  { label: "Active", value: 42, color: "var(--brand)" },
-  { label: "In Maintenance", value: 4, color: "var(--chart-warning)" },
-  { label: "Inactive", value: 2, color: "var(--chart-critical)" },
-];
 
 export const PERFORMANCE = [
   { label: "On Time Trips", value: 1122, change: 16, color: "var(--chart-good)" },
@@ -53,13 +50,11 @@ export const TRIPS: { id: string; driver: string; vehicle: string; status: TripS
   { id: "TRP-1020", driver: "Fatima Noor", vehicle: "V-006", status: "Completed", eta: "-" },
 ];
 
-export const ACTIVITIES = [
-  { kind: "trip", title: "Trip #TRP-1024 completed", detail: "by Ahmed Khan", time: "2 min ago" },
-  { kind: "location", title: "New location update", detail: "Vehicle #V-024", time: "5 min ago" },
-  { kind: "task", title: "Driver submitted a task", detail: "Photo & Report", time: "12 min ago" },
-  { kind: "driver", title: "New driver added", detail: "Mohamed Ali", time: "1 hour ago" },
-  { kind: "plan", title: "Subscription upgraded", detail: "to Pro Plan", time: "2 hours ago" },
-] as const;
+/** Under the bell, until notifications exist. */
+export const NOTIFICATIONS: TimelineItem[] = [
+  { id: "trip", icon: Check, color: "bg-brand-strong", title: "Trip #TRP-1024 completed", detail: "by Ahmed Khan", time: "2 min ago" },
+  { id: "location", icon: MapPin, color: "bg-emerald-600", title: "New location update", detail: "Vehicle #V-024", time: "5 min ago" },
+];
 
 export const SUBMISSIONS = [
   { kind: "inspection", title: "Inspection Report", by: "Ahmed Khan", time: "2h ago" },

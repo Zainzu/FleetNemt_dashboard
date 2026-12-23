@@ -8,6 +8,7 @@ export interface Driver {
   email: string;
   phone: string | null;
   status: DriverStatus;
+  vehicle: { id: string; plateNumber: string; make: string; model: string } | null; // what they drive now
   lastLoginAt: string | null;
   createdAt: string;
   updatedAt: string;

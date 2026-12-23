@@ -113,7 +113,7 @@ function ActionForm({ companyName, action, isPending, onCancel, onConfirm }: Act
         <Button
           type="submit"
           form="subscription-form"
-          className={cn("h-11 rounded-xl px-5 text-white", blocking ? "bg-red-600 hover:bg-red-700" : "bg-emerald-600 hover:bg-emerald-700")}
+          className={cn("h-11 rounded-xl bg-none px-5 text-white", blocking ? "bg-red-600 hover:bg-red-700" : "bg-emerald-600 hover:bg-emerald-700")}
           disabled={isPending || (blocking && !reason.trim())}
         >
           {isPending && <Loader2 className="size-4 animate-spin" />}

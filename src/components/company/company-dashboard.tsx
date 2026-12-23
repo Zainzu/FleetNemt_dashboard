@@ -12,6 +12,8 @@ export function CompanyDashboard() {
       text="Here's what's happening with your fleet today."
       drivers={{ data: drivers, isPending: drivers === undefined }}
       driversHref="/company/drivers?status=ACTIVE"
+      activityHref="/company/activity"
+      vehiclesHref="/company/vehicles"
     >
       <CompanySubscriptionCard />
     </DashboardView>

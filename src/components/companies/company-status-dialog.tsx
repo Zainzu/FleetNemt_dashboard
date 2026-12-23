@@ -101,7 +101,7 @@ function StatusForm({ request, isPending, onCancel, onConfirm }: StatusFormProps
           type="submit"
           form="company-status-form"
           className={cn(
-            "h-11 rounded-xl px-5 text-white",
+            "h-11 rounded-xl bg-none px-5 text-white",
             blocking ? "bg-red-600 hover:bg-red-700" : "bg-emerald-600 hover:bg-emerald-700",
           )}
           disabled={isPending || (blocking && !reason.trim())}

@@ -6,7 +6,7 @@ import type { Driver } from "@/types/driver";
 import { DriverRowActions } from "./driver-row-actions";
 import { DriverStatusBadge } from "./driver-status-badge";
 
-const COLUMNS = ["Driver", "Email", "Phone", "Added", "Last login", "Status", ""];
+const COLUMNS = ["Driver", "Email", "Phone", "Vehicle", "Added", "Last login", "Status", ""];
 
 interface DriversTableProps {
   drivers: Driver[];
@@ -40,6 +40,18 @@ export function DriversTable({ drivers, onEdit, onChangeStatus }: DriversTablePr
             </TableCell>
             <TableCell className="py-4">{d.email}</TableCell>
             <TableCell className={cn("py-4", !d.phone && "text-muted-foreground")}>{d.phone ?? "—"}</TableCell>
+            <TableCell className="py-4">
+              {d.vehicle ? (
+                <>
+                  <p className="font-medium">{d.vehicle.plateNumber}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {d.vehicle.make} {d.vehicle.model}
+                  </p>
+                </>
+              ) : (
+                <span className="text-muted-foreground">—</span>
+              )}
+            </TableCell>
             <TableCell className="py-4 text-muted-foreground">{formatDate(d.createdAt)}</TableCell>
             <TableCell className="py-4 text-muted-foreground">{d.lastLoginAt ? formatDate(d.lastLoginAt) : "Never"}</TableCell>
             <TableCell className="py-4">

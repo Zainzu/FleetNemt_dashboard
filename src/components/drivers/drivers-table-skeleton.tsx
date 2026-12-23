@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { DriversTableHeader } from "./drivers-table";
 
-const WIDTHS = ["w-40", "w-24", "w-20", "w-20", "w-16"]; // email, phone, added, last login, status
+const WIDTHS = ["w-40", "w-24", "w-20", "w-20", "w-20", "w-16"]; // email, phone, vehicle, added, last login, status
 
 export function DriversTableSkeleton({ rows = 6 }: { rows?: number }) {
   return (

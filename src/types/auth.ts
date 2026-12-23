@@ -11,7 +11,7 @@ export interface User {
   role: UserRole;
   status: "ACTIVE" | "BLOCKED";
   companyId: string | null;
-  company: { id: string; name: string; status: string } | null;
+  company: { id: string; name: string; address: string | null; status: string } | null;
   currentPackage?: CurrentPackage | null; // only from /auth/me; null = never bought one
 }
 

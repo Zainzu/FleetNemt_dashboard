@@ -28,7 +28,7 @@ export function Donut({ parts, value, label, className }: DonutProps) {
   return (
     <div className={cn("relative aspect-square", className)}>
       <svg viewBox="0 0 100 100" role="img" aria-label={parts.map((p) => `${p.label}: ${p.value}`).join(", ")} className="size-full -rotate-90">
-        {arcs.map((arc, i) => (
+        {arcs.map((arc, i) => arc.value > 0 && (
           <circle
             key={arc.label}
             cx="50"

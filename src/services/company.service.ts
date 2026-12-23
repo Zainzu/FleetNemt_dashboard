@@ -63,6 +63,12 @@ export const CompanyService = {
     return data.data;
   },
 
+  /** A company admin edits their own company. */
+  async updateMine(input: UpdateCompanyInput) {
+    const { data } = await api.patch<ApiSuccess<{ id: string; name: string; address: string }>>("/companies/mine", input);
+    return data.data;
+  },
+
   /** Emails the pending admin a new link; the old one stops working. */
   async resendInvitation(id: string) {
     const { data } = await api.post<ApiSuccess<InvitationResult>>(`/companies/${id}/invitation`);

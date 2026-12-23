@@ -38,7 +38,7 @@ export function DriverStatusDialog({ driver, onClose }: DriverStatusDialogProps)
             <DialogTitle className="text-lg">{deactivating ? `Deactivate ${name}?` : `Activate ${name}?`}</DialogTitle>
             <DialogDescription className="leading-relaxed">
               {deactivating
-                ? "They're logged out of the app right away and can't log in until you activate them. This frees up a driver seat."
+                ? `They're logged out of the app right away and can't log in until you activate them. This frees up a driver seat${driver?.vehicle ? ` and their vehicle, ${driver.vehicle.plateNumber}` : ""}.`
                 : "They can log in to the app again. This uses one driver seat from your package."}
             </DialogDescription>
           </div>
@@ -50,7 +50,7 @@ export function DriverStatusDialog({ driver, onClose }: DriverStatusDialogProps)
           </Button>
           <Button
             className={cn(
-              "h-11 rounded-xl px-5 text-white",
+              "h-11 rounded-xl bg-none px-5 text-white",
               deactivating ? "bg-red-600 hover:bg-red-700" : "bg-emerald-600 hover:bg-emerald-700",
             )}
             disabled={isPending}

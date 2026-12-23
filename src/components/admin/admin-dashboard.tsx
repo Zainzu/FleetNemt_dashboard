@@ -27,6 +27,7 @@ export function AdminDashboard() {
       text="Here's what's happening on FleetNemt today."
       drivers={{ data: drivers.data?.meta.total, isPending: drivers.isPending }}
       driversHref="/admin/users?role=DRIVER&access=ACTIVE"
+      activityHref="/admin/activity"
     >
       <section>
         <h2 className="mb-3 text-lg font-bold tracking-tight">Companies and users</h2>
