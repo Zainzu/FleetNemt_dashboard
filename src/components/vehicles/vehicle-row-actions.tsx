@@ -8,6 +8,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useIsImpersonating } from "@/hooks/impersonation/use-is-impersonating";
 import { VEHICLE_STATUSES } from "@/lib/vehicle-status";
 import type { Vehicle, VehicleStatus } from "@/types/vehicle";
 import { STATUS_ACTION } from "./vehicle-status-dialog";
@@ -22,6 +23,9 @@ export interface VehicleActions {
 }
 
 export function VehicleRowActions({ vehicle, onEdit, onAssign, onUnassign, onChangeStatus }: VehicleActions & { vehicle: Vehicle }) {
+  const impersonating = useIsImpersonating();
+  const nextStatuses = impersonating ? [] : VEHICLE_STATUSES.filter((status) => status !== vehicle.status);
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -47,8 +51,8 @@ export function VehicleRowActions({ vehicle, onEdit, onAssign, onUnassign, onCha
             Unassign driver
           </DropdownMenuItem>
         )}
-        <DropdownMenuSeparator />
-        {VEHICLE_STATUSES.filter((status) => status !== vehicle.status).map((status) => {
+        {nextStatuses.length > 0 && <DropdownMenuSeparator />}
+        {nextStatuses.map((status) => {
           const { icon: Icon, label } = STATUS_ACTION[status];
           return (
             <DropdownMenuItem

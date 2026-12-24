@@ -1,5 +1,6 @@
 import { Building2 } from "lucide-react";
 import Link from "next/link";
+import { useIsImpersonating } from "@/hooks/impersonation/use-is-impersonating";
 import { CHOOSE_PACKAGE_PATH } from "@/lib/auth/home-path";
 import { formatDate } from "@/lib/format";
 import { useAuthStore } from "@/store/auth-store";
@@ -8,6 +9,7 @@ import { useAuthStore } from "@/store/auth-store";
 export function SidebarAccount() {
   const user = useAuthStore((s) => s.user);
   const pkg = user?.currentPackage;
+  const impersonating = useIsImpersonating();
 
   return (
     <div className="border-t border-sidebar-border pt-5">
@@ -27,7 +29,7 @@ export function SidebarAccount() {
           )}
         </div>
       </div>
-      {user?.role === "COMPANY_ADMIN" && (
+      {user?.role === "COMPANY_ADMIN" && !impersonating && (
         <Link
           href={CHOOSE_PACKAGE_PATH}
           className="mt-4 flex h-10 items-center justify-center rounded-lg bg-brand-strong text-sm font-medium text-white outline-none hover:brightness-115 focus-visible:ring-3 focus-visible:ring-white/60"

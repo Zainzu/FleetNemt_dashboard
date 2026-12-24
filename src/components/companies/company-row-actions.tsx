@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, MoreHorizontal, Pencil } from "lucide-react";
+import { Eye, MoreHorizontal, Pencil, ShieldAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   DropdownMenu,
@@ -16,11 +16,12 @@ import type { StatusRequest } from "./company-status-dialog";
 interface CompanyRowActionsProps {
   company: CompanyListItem;
   onEdit: (company: CompanyListItem) => void;
+  onImpersonate: (company: CompanyListItem) => void;
   onChangeStatus: (request: StatusRequest) => void;
 }
 
 /** "…" menu at the end of a company row. Clicks here don't open the row. */
-export function CompanyRowActions({ company, onEdit, onChangeStatus }: CompanyRowActionsProps) {
+export function CompanyRowActions({ company, onEdit, onImpersonate, onChangeStatus }: CompanyRowActionsProps) {
   const router = useRouter();
 
   return (
@@ -32,7 +33,7 @@ export function CompanyRowActions({ company, onEdit, onChangeStatus }: CompanyRo
         >
           <MoreHorizontal className="size-4.5" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
+        <DropdownMenuContent align="end" className="w-56 rounded-xl p-1.5">
           <DropdownMenuItem className="h-10 gap-2.5 rounded-lg px-3" onClick={() => router.push(`/admin/companies/${company.id}`)}>
             <Eye />
             View details
@@ -41,6 +42,12 @@ export function CompanyRowActions({ company, onEdit, onChangeStatus }: CompanyRo
             <Pencil />
             Edit details
           </DropdownMenuItem>
+          {company.status === "ACTIVE" && (
+            <DropdownMenuItem className="h-10 gap-2.5 rounded-lg px-3" onClick={() => onImpersonate(company)}>
+              <ShieldAlert />
+              Impersonate company
+            </DropdownMenuItem>
+          )}
           <DropdownMenuSeparator />
           {NEXT_STATUSES[company.status].map((next) => {
             const { action, icon: Icon } = COMPANY_STATUS[next];

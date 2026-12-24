@@ -14,7 +14,14 @@ export function useLogout(redirectTo?: string) {
     mutationFn: AuthService.logout,
     // Log out locally even if the server call fails: the user asked to leave.
     onSettled: () => {
-      const loginPath = redirectTo ?? loginPathOf(useAuthStore.getState().user?.role);
+      const { user, startLoading } = useAuthStore.getState();
+      if (user?.impersonation) {
+        // Back to the super admin login, not the company's, with nothing of the company in memory.
+        startLoading();
+        window.location.replace(loginPathOf("SUPER_ADMIN"));
+        return;
+      }
+      const loginPath = redirectTo ?? loginPathOf(user?.role);
       endSession();
       router.replace(loginPath);
       toast.success("Logged out");

@@ -2,13 +2,17 @@
 
 import { ArrowLeft, PackageOpen, RotateCw } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 import { useActiveDrivers } from "@/hooks/company-package/use-active-drivers";
 import { usePlans } from "@/hooks/company-package/use-plans";
 import { useFreshProfile } from "@/hooks/auth/use-fresh-profile";
+import { useIsImpersonating } from "@/hooks/impersonation/use-is-impersonating";
 import { ROLE_HOME } from "@/lib/auth/role-home";
 import { stateOfPackage } from "@/lib/package-state";
+import { excessDrivers, makeRoomPath, tooSmallMessage } from "@/lib/plan-fit";
 import { useAuthStore } from "@/store/auth-store";
 import type { PlanOption } from "@/types/company-package";
 import { ConfirmPurchaseDialog } from "./confirm-purchase-dialog";
@@ -18,15 +22,33 @@ import { PreviousPackageNotice } from "./previous-package-notice";
 
 const GRID = "mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 xl:grid-cols-3";
 
-export function ChoosePackageView() {
+/** `planId`: picked before, on the way back from making room for it. Opens its confirmation once the drivers fit. */
+export function ChoosePackageView({ planId }: { planId?: string }) {
+  const router = useRouter();
   const previous = useAuthStore((s) => s.user?.currentPackage);
   const state = stateOfPackage(previous);
   const running = state === "ACTIVE";
   const paused = state === "PAUSED"; // only a super admin can end a pause, so no plans to pick
+  const impersonating = useIsImpersonating(); // only the company itself buys packages
   useFreshProfile();
   const plans = usePlans();
   const drivers = useActiveDrivers(); // needed too: it decides which plans fit
-  const [selected, setSelected] = useState<PlanOption | null>(null);
+  const [selectedId, setSelectedId] = useState(planId ?? null);
+
+  const picked = plans.data?.find((p) => p.id === selectedId);
+  const buyable = !!picked && !paused && !impersonating && !(running && picked.id === previous?.packageId);
+  const selected = buyable && drivers.data !== undefined && !excessDrivers(drivers.data, picked) ? picked : null;
+
+  // Counts again first: drivers may have changed since the page was opened. The API checks it too.
+  const choose = async (plan: PlanOption) => {
+    const { data: active } = await drivers.refetch();
+    if (active !== undefined && excessDrivers(active, plan)) {
+      toast.warning(tooSmallMessage(active, plan));
+      router.push(makeRoomPath(plan.id));
+      return;
+    }
+    setSelectedId(plan.id);
+  };
 
   return (
     <div className="px-6 py-12 md:px-8 md:py-16">
@@ -73,8 +95,9 @@ export function ChoosePackageView() {
               plan={plan}
               isPrevious={plan.id === previous?.packageId}
               running={running}
-              excessDrivers={Math.max(0, drivers.data - plan.maxDrivers)}
-              onChoose={setSelected}
+              activeDrivers={drivers.data}
+              locked={impersonating}
+              onChoose={choose}
             />
           ))}
         </div>
@@ -83,8 +106,7 @@ export function ChoosePackageView() {
       <ConfirmPurchaseDialog
         plan={selected}
         replaces={running ? previous?.packageName : undefined}
-        excessDrivers={selected && drivers.data ? Math.max(0, drivers.data - selected.maxDrivers) : 0}
-        onClose={() => setSelected(null)}
+        onClose={() => setSelectedId(null)}
       />
     </div>
   );

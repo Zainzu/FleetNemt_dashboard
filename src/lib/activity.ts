@@ -1,4 +1,4 @@
-import { Building2, CarFront, CreditCard, LogIn, type LucideIcon, Package, UserRound } from "lucide-react";
+import { Building2, CarFront, CreditCard, Headset, LogIn, type LucideIcon, Package, ShieldCheck, UserRound } from "lucide-react";
 import type { ActivityAction, ActivityType } from "@/types/activity";
 
 /** What each action is called on screen. */
@@ -29,6 +29,14 @@ export const ACTIVITY_LABEL: Record<ActivityAction, string> = {
   SUBSCRIPTION_PAUSED: "Subscription paused",
   SUBSCRIPTION_RESUMED: "Subscription resumed",
   SUBSCRIPTION_CANCELLED: "Subscription cancelled",
+  SUPPORT_STARTED: "FleetNemt support started access",
+  SUPPORT_ENDED: "FleetNemt support ended access",
+  MFA_SET_UP: "Two-step login set up",
+  MFA_PHONE_CHANGED: "Authenticator app changed",
+  MFA_CODES_RENEWED: "New recovery codes created",
+  MFA_CODE_USED: "Recovery code used",
+  MFA_LOCKED: "Login codes locked",
+  MFA_RESET: "Two-step login reset",
 };
 
 export const ACTIVITY_TYPES: { value: ActivityType; label: string }[] = [
@@ -38,6 +46,8 @@ export const ACTIVITY_TYPES: { value: ActivityType; label: string }[] = [
   { value: "COMPANY", label: "Company" },
   { value: "PACKAGE", label: "Packages" },
   { value: "SUBSCRIPTION", label: "Subscription" },
+  { value: "SUPPORT", label: "Support access" },
+  { value: "MFA", label: "Two-step login" },
 ];
 
 const TYPE_ICON: Record<ActivityType, { icon: LucideIcon; color: string }> = {
@@ -47,6 +57,8 @@ const TYPE_ICON: Record<ActivityType, { icon: LucideIcon; color: string }> = {
   COMPANY: { icon: Building2, color: "bg-emerald-600" },
   PACKAGE: { icon: Package, color: "bg-amber-600" },
   SUBSCRIPTION: { icon: CreditCard, color: "bg-violet-600" },
+  SUPPORT: { icon: Headset, color: "bg-red-700" },
+  MFA: { icon: ShieldCheck, color: "bg-teal-700" },
 };
 
 /** Actions are named after their type (DRIVER_ADDED), except logging in. */

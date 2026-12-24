@@ -2,6 +2,8 @@ import { api } from "@/lib/api/client";
 import type { ApiSuccess } from "@/types/api";
 import type {
   AcceptInvitationPayload,
+  AdminLoginResponse,
+  AdminLoginStep,
   ChangePasswordPayload,
   LoginPayload,
   LoginResponse,
@@ -11,14 +13,26 @@ import type {
   UpdateProfilePayload,
   User,
   UserRole,
+  VerifyAdminLoginPayload,
   VerifyEmailPayload,
 } from "@/types/auth";
 
 export const AuthService = {
-  /** Each login page has its own endpoint, which refuses the other kind of account. */
-  async login(portal: "company" | "admin", payload: LoginPayload) {
-    const path = portal === "admin" ? "/auth/admin/login" : "/auth/web/login";
-    const { data } = await api.post<ApiSuccess<LoginResponse>>(path, payload);
+  /** Company admins. Each login page has its own endpoint, which refuses the other kind of account. */
+  async login(payload: LoginPayload) {
+    const { data } = await api.post<ApiSuccess<LoginResponse>>("/auth/web/login", payload);
+    return data.data;
+  },
+
+  /** Super admins, step 1: only checks the password. */
+  async adminLogin(payload: LoginPayload) {
+    const { data } = await api.post<ApiSuccess<AdminLoginStep>>("/auth/admin/login", payload);
+    return data.data;
+  },
+
+  /** Step 2: the code logs in. */
+  async verifyAdminLogin(payload: VerifyAdminLoginPayload) {
+    const { data } = await api.post<ApiSuccess<AdminLoginResponse>>("/auth/admin/login/verify", payload);
     return data.data;
   },
 

@@ -100,9 +100,7 @@ function PlanPicker({ company, isPending, onCancel, onConfirm }: PlanPickerProps
 
       {excess > 0 && (
         <p className="mx-7 mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          {running
-            ? `Too small: the company has ${activeDrivers} active drivers and must deactivate ${excess} first.`
-            : `Too small for its ${activeDrivers} active drivers: ${excess} will be deactivated, chosen at random.`}
+          Too small: the company has {activeDrivers} active drivers and must deactivate at least {excess} first.
         </p>
       )}
 
@@ -110,7 +108,7 @@ function PlanPicker({ company, isPending, onCancel, onConfirm }: PlanPickerProps
         <Button variant="outline" className="h-11 rounded-xl px-5" disabled={isPending} onClick={onCancel}>
           Go back
         </Button>
-        <Button className="h-11 rounded-xl px-5" disabled={isPending || !plan || (running && excess > 0)} onClick={() => onConfirm(selected)}>
+        <Button className="h-11 rounded-xl px-5" disabled={isPending || !plan || excess > 0} onClick={() => onConfirm(selected)}>
           {isPending && <Loader2 className="size-4 animate-spin" />}
           Activate
         </Button>

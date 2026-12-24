@@ -12,14 +12,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDrivers } from "@/hooks/driver/use-drivers";
 import { useDebouncedValue } from "@/hooks/use-debounced-value";
+import { hasActivePackage } from "@/lib/auth/has-active-package";
 import { DEFAULT_PAGE_SIZE } from "@/lib/page-size";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/store/auth-store";
 import type { Driver, DriverStatus } from "@/types/driver";
 import { DriverFormDialog } from "./driver-form-dialog";
 import { DriverSeatUsage } from "./driver-seat-usage";
 import { DriverStatusDialog } from "./driver-status-dialog";
 import { DriversTable } from "./drivers-table";
 import { DriversTableSkeleton } from "./drivers-table-skeleton";
+import { PlanRoomNotice } from "./plan-room-notice";
 
 const FILTERS: { label: string; value?: DriverStatus }[] = [
   { label: "All" },
@@ -32,11 +35,13 @@ interface DriversViewProps {
   limit: number;
   search: string;
   status?: DriverStatus;
+  planId?: string; // the plan being bought, when sent here to make room for it
 }
 
 /** Page, size, search and filter live in the URL, so refresh and the back button keep the view. */
-export function DriversView({ page, limit, search, status }: DriversViewProps) {
+export function DriversView({ page, limit, search, status, planId }: DriversViewProps) {
   const router = useRouter();
+  const running = useAuthStore((s) => !!s.user && hasActivePackage(s.user)); // without one, drivers can only be deactivated
   const [term, setTerm] = useState(search);
   const debounced = useDebouncedValue(term.trim());
   const [form, setForm] = useState<{ open: boolean; driver?: Driver }>({ open: false });
@@ -58,6 +63,7 @@ export function DriversView({ page, limit, search, status }: DriversViewProps) {
     if (size !== DEFAULT_PAGE_SIZE) params.set("limit", String(size));
     if (text) params.set("search", text);
     if (state) params.set("status", state);
+    if (planId) params.set("plan", planId);
     router.push(params.size ? `?${params}` : "?", { scroll: false });
   };
 
@@ -76,16 +82,21 @@ export function DriversView({ page, limit, search, status }: DriversViewProps) {
         title="Drivers"
         text="Add drivers, keep their details current and control who can log in."
         action={
-          <Button className="h-11 rounded-xl px-5" onClick={openAdd}>
-            <Plus />
-            Add driver
-          </Button>
+          running && (
+            <Button className="h-11 rounded-xl px-5" onClick={openAdd}>
+              <Plus />
+              Add driver
+            </Button>
+          )
         }
       >
-        <div className="mt-4">
-          <DriverSeatUsage />
-        </div>
+        {running && (
+          <div className="mt-4">
+            <DriverSeatUsage />
+          </div>
+        )}
       </PageHeader>
+      <PlanRoomNotice planId={planId} running={running} />
 
       <div className="mt-8 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-lg">
@@ -122,7 +133,7 @@ export function DriversView({ page, limit, search, status }: DriversViewProps) {
             title={filtered ? "No matching drivers" : "No drivers yet"}
             text={filtered ? "Try another search or filter." : "Add your first driver to start assigning trips."}
           >
-            {!filtered && (
+            {!filtered && running && (
               <Button onClick={openAdd}>
                 <Plus />
                 Add driver
@@ -135,6 +146,7 @@ export function DriversView({ page, limit, search, status }: DriversViewProps) {
               drivers={data.items}
               onEdit={(driver) => setForm({ open: true, driver })}
               onChangeStatus={setStatusTarget}
+              onlyDeactivate={!running}
             />
           </div>
         )}

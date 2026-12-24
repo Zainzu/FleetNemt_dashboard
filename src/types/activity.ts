@@ -1,6 +1,6 @@
 import type { UserRole } from "./auth";
 
-export type ActivityType = "LOGIN" | "DRIVER" | "VEHICLE" | "COMPANY" | "PACKAGE" | "SUBSCRIPTION";
+export type ActivityType = "LOGIN" | "DRIVER" | "VEHICLE" | "COMPANY" | "PACKAGE" | "SUBSCRIPTION" | "SUPPORT" | "MFA";
 
 export type ActivityAction =
   | "LOGGED_IN"
@@ -28,7 +28,15 @@ export type ActivityAction =
   | "SUBSCRIPTION_EXTENDED"
   | "SUBSCRIPTION_PAUSED"
   | "SUBSCRIPTION_RESUMED"
-  | "SUBSCRIPTION_CANCELLED";
+  | "SUBSCRIPTION_CANCELLED"
+  | "SUPPORT_STARTED"
+  | "SUPPORT_ENDED"
+  | "MFA_SET_UP"
+  | "MFA_PHONE_CHANGED"
+  | "MFA_CODES_RENEWED"
+  | "MFA_CODE_USED"
+  | "MFA_LOCKED"
+  | "MFA_RESET";
 
 export interface Activity {
   id: string;
@@ -38,6 +46,7 @@ export interface Activity {
   createdAt: string;
   actor: { name: string; role: UserRole }; // companies see "FleetNemt" for super admins
   company: { id: string; name: string } | null;
+  impersonated?: boolean; // super admins only: done while impersonating the company
 }
 
 export interface ActivityListParams {

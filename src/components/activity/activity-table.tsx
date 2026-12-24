@@ -32,7 +32,7 @@ export function ActivityTable({ items, showCompany }: ActivityTableProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {items.map(({ id, action, targetName, detail, actor, company, createdAt }) => {
+        {items.map(({ id, action, targetName, detail, actor, company, impersonated, createdAt }) => {
           const { icon: Icon, color } = activityIcon(action);
           return (
             <TableRow key={id} className="border-border/60 hover:bg-accent/40">
@@ -51,7 +51,7 @@ export function ActivityTable({ items, showCompany }: ActivityTableProps) {
               </TableCell>
               <TableCell className="py-4">
                 {actor.name}
-                <p className="mt-0.5 text-xs text-muted-foreground">{ROLE_LABEL[actor.role]}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{ROLE_LABEL[actor.role]}{impersonated && ", impersonating"}</p>
               </TableCell>
               {showCompany && (
                 <TableCell className="py-4">

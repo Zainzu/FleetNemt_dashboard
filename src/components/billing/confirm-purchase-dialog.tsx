@@ -10,11 +10,10 @@ import type { PlanOption } from "@/types/company-package";
 interface ConfirmPurchaseDialogProps {
   plan: PlanOption | null; // null = closed
   replaces?: string; // name of the package that is still running
-  excessDrivers: number; // active drivers that will be deactivated
   onClose: () => void;
 }
 
-export function ConfirmPurchaseDialog({ plan, replaces, excessDrivers, onClose }: ConfirmPurchaseDialogProps) {
+export function ConfirmPurchaseDialog({ plan, replaces, onClose }: ConfirmPurchaseDialogProps) {
   const { mutate, isPending, isSuccess } = usePurchasePackage();
   const busy = isPending || isSuccess; // stay busy until the redirect lands
 
@@ -52,13 +51,6 @@ export function ConfirmPurchaseDialog({ plan, replaces, excessDrivers, onClose }
             </div>
           ))}
         </dl>
-
-        {excessDrivers > 0 && (
-          <p className="mx-7 mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            {excessDrivers} of your active drivers {excessDrivers === 1 ? "doesn't" : "don't"} fit this plan and will be
-            deactivated, chosen at random. You can swap drivers afterwards.
-          </p>
-        )}
 
         <DialogFooter className="mx-0 mb-0 rounded-none border-t bg-muted/40 px-7 py-5">
           <Button variant="outline" className="h-11 rounded-xl px-5" disabled={busy} onClick={onClose}>

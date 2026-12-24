@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { StartImpersonationDialog } from "@/components/impersonation/start-impersonation-dialog";
 import { PackageStateBadge } from "@/components/package-state-badge";
 import {
   Table,
@@ -44,6 +45,7 @@ export function CompaniesTable({
   const router = useRouter();
   const [request, setRequest] = useState<StatusRequest | null>(null);
   const [editing, setEditing] = useState<CompanyListItem | null>(null);
+  const [impersonating, setImpersonating] = useState<CompanyListItem | null>(null);
 
   return (
     <>
@@ -148,6 +150,7 @@ export function CompaniesTable({
                 <CompanyRowActions
                   company={c}
                   onEdit={setEditing}
+                  onImpersonate={setImpersonating}
                   onChangeStatus={setRequest}
                 />
               </TableCell>
@@ -155,6 +158,7 @@ export function CompaniesTable({
           ))}
         </TableBody>
       </Table>
+      <StartImpersonationDialog company={impersonating} onClose={() => setImpersonating(null)} />
       <CompanyStatusDialog
         request={request}
         onClose={() => setRequest(null)}

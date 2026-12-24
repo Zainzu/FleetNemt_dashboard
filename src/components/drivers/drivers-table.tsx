@@ -12,9 +12,10 @@ interface DriversTableProps {
   drivers: Driver[];
   onEdit: (driver: Driver) => void;
   onChangeStatus: (driver: Driver) => void;
+  onlyDeactivate: boolean;
 }
 
-export function DriversTable({ drivers, onEdit, onChangeStatus }: DriversTableProps) {
+export function DriversTable({ drivers, onEdit, onChangeStatus, onlyDeactivate }: DriversTableProps) {
   return (
     <Table>
       <DriversTableHeader />
@@ -58,7 +59,7 @@ export function DriversTable({ drivers, onEdit, onChangeStatus }: DriversTablePr
               <DriverStatusBadge status={d.status} />
             </TableCell>
             <TableCell className="py-4 pr-6">
-              <DriverRowActions driver={d} onEdit={onEdit} onChangeStatus={onChangeStatus} />
+              <DriverRowActions driver={d} onEdit={onEdit} onChangeStatus={onChangeStatus} onlyDeactivate={onlyDeactivate} />
             </TableCell>
           </TableRow>
         ))}

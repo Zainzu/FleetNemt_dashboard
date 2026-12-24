@@ -1,7 +1,8 @@
 "use client";
 
-import { Pencil } from "lucide-react";
+import { Pencil, ShieldAlert } from "lucide-react";
 import { useState } from "react";
+import { StartImpersonationDialog } from "@/components/impersonation/start-impersonation-dialog";
 import { Button } from "@/components/ui/button";
 import { COMPANY_STATUS, NEXT_STATUSES } from "@/lib/company-status";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { CompanyStatusDialog, type StatusRequest } from "./company-status-dialog
 /** Edit and status buttons in the company detail header. */
 export function CompanyHeaderActions({ company }: { company: CompanyDetail }) {
   const [editing, setEditing] = useState(false);
+  const [impersonating, setImpersonating] = useState(false);
   const [request, setRequest] = useState<StatusRequest | null>(null);
 
   return (
@@ -20,6 +22,12 @@ export function CompanyHeaderActions({ company }: { company: CompanyDetail }) {
         <Pencil />
         Edit
       </Button>
+      {company.status === "ACTIVE" && (
+        <Button variant="outline" className="h-10 rounded-xl px-4" onClick={() => setImpersonating(true)}>
+          <ShieldAlert />
+          Impersonate company
+        </Button>
+      )}
       {NEXT_STATUSES[company.status].map((next) => {
         const { action, icon: Icon } = COMPANY_STATUS[next];
         return (
@@ -40,6 +48,7 @@ export function CompanyHeaderActions({ company }: { company: CompanyDetail }) {
         );
       })}
       <CompanyFormDialog open={editing} onOpenChange={setEditing} company={company} />
+      <StartImpersonationDialog company={impersonating ? company : null} onClose={() => setImpersonating(false)} />
       <CompanyStatusDialog request={request} onClose={() => setRequest(null)} />
     </div>
   );

@@ -1,7 +1,7 @@
 import { CalendarDays, Check, History, Package as PackageIcon, Users } from "lucide-react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
+import { excessDrivers, tooSmallMessage } from "@/lib/plan-fit";
 import { cn } from "@/lib/utils";
 import type { PlanOption } from "@/types/company-package";
 
@@ -9,14 +9,14 @@ interface PlanCardProps {
   plan: PlanOption;
   isPrevious: boolean;
   running: boolean; // the company's package is still active
-  excessDrivers: number; // active drivers this plan has no seat for
+  activeDrivers: number;
+  locked: boolean; // shown, but can't be chosen
   onChoose: (plan: PlanOption) => void;
 }
 
-export function PlanCard({ plan, isPrevious, running, excessDrivers, onChoose }: PlanCardProps) {
+export function PlanCard({ plan, isPrevious, running, activeDrivers, locked, onChoose }: PlanCardProps) {
   const isCurrent = isPrevious && running;
-  const tooSmall = running && !isCurrent && excessDrivers > 0;
-  const excess = `${excessDrivers} ${excessDrivers === 1 ? "driver" : "drivers"}`;
+  const tooSmall = !isCurrent && excessDrivers(activeDrivers, plan) > 0;
   const features = [
     { icon: Users, text: `Up to ${plan.maxDrivers} ${plan.maxDrivers === 1 ? "driver" : "drivers"}` },
     { icon: CalendarDays, text: `${plan.durationDays} days of access` },
@@ -62,24 +62,11 @@ export function PlanCard({ plan, isPrevious, running, excessDrivers, onChoose }:
         ))}
       </ul>
 
-      {!isCurrent && excessDrivers > 0 && (
-        <p className="relative mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
-          {tooSmall ? (
-            <>
-              Deactivate {excess} to switch to this plan.{" "}
-              <Link href="/company/drivers?status=ACTIVE" className="font-medium underline">
-                Manage drivers
-              </Link>
-            </>
-          ) : (
-            `This plan is too small for your active drivers: ${excess} will be deactivated.`
-          )}
-        </p>
-      )}
+      {tooSmall && <p className="relative mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{tooSmallMessage(activeDrivers, plan)}</p>}
 
       <Button
         className="relative mt-8 h-11 w-full rounded-xl"
-        disabled={isCurrent || tooSmall}
+        disabled={isCurrent || locked}
         onClick={() => onChoose(plan)}
       >
         {isCurrent ? "Current plan" : isPrevious ? "Renew plan" : "Choose plan"}

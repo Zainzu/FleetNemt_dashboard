@@ -143,9 +143,33 @@
 }
 
 @layer components {
+  /* The impersonation bar is fixed on top: everything else starts below it. */
+  html:has([data-impersonation-banner]) {
+    --impersonation-bar: 5.5rem; /* phones: room for the whole company name */
+    @media (width >= 40rem) {
+      --impersonation-bar: 3.75rem;
+    }
+    --toastify-toast-top: calc(var(--impersonation-bar) + 1rem);
+    scroll-padding-top: var(--impersonation-bar);
+  }
+  html:has([data-impersonation-banner]) body {
+    padding-top: var(--impersonation-bar);
+  }
   /* The navy sidebar, on desktop and in the mobile drawer. */
   [data-slot="sidebar-inner"],
   [data-slot="sidebar"][data-mobile="true"] {
     background-image: linear-gradient(175deg, oklch(0.3 0.13 264), oklch(0.21 0.085 264) 70%);
   }
+}
+
+/* Outside the layers, so these win over the utility classes on the elements. */
+html:has([data-impersonation-banner]) header.sticky {
+  top: var(--impersonation-bar);
+}
+html:has([data-impersonation-banner]) [data-slot="sidebar-container"] {
+  top: var(--impersonation-bar);
+  height: calc(100svh - var(--impersonation-bar));
+}
+html:has([data-impersonation-banner]) [data-slot="sidebar-wrapper"] {
+  min-height: calc(100svh - var(--impersonation-bar));
 }

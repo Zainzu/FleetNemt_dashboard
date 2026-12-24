@@ -13,7 +13,7 @@ import type {
   UpdateCompanyInput,
   UpdateSubscriptionInput,
 } from "@/types/company";
-import type { PurchasedPackage } from "@/types/company-package";
+import type { CompanyPackage } from "@/types/company-package";
 
 export const CompanyService = {
   async list(params: CompanyListParams) {
@@ -33,7 +33,7 @@ export const CompanyService = {
 
   /** Starts a package for the company now and replaces the one it has. */
   async activatePackage(id: string, packageId: string) {
-    const { data } = await api.post<ApiSuccess<PurchasedPackage>>(`/companies/${id}/packages`, { packageId });
+    const { data } = await api.post<ApiSuccess<CompanyPackage>>(`/companies/${id}/packages`, { packageId });
     return data.data;
   },
 

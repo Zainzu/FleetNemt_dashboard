@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useLogout } from "@/hooks/auth/use-logout";
+import { useIsImpersonating } from "@/hooks/impersonation/use-is-impersonating";
 import { CHOOSE_PACKAGE_PATH } from "@/lib/auth/home-path";
 import { packageStateOf } from "@/lib/auth/package-state-of";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ const PLAN_DOT = { ACTIVE: "bg-emerald-500", PAUSED: "bg-amber-500", EXPIRED: "b
 export function UserMenu() {
   const user = useAuthStore((s) => s.user);
   const router = useRouter();
+  const impersonating = useIsImpersonating();
   const { mutate: logout, isPending } = useLogout();
   if (!user) return null;
 
@@ -76,7 +78,7 @@ export function UserMenu() {
         {isCompany && <UserPlanSummary user={user} />}
         <DropdownMenuSeparator className="my-2" />
         {/* Without an active package the user is already on the plans page. */}
-        {isCompany && planState === "ACTIVE" && (
+        {isCompany && planState === "ACTIVE" && !impersonating && (
           <DropdownMenuItem
             onClick={() => router.push(CHOOSE_PACKAGE_PATH)}
             className="h-11 gap-3 rounded-xl px-3 text-sm font-medium [&_svg]:size-4.5"

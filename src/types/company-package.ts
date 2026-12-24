@@ -12,10 +12,6 @@ export interface CompanyPackage {
   cancelledAt: string | null; // ended early by a super admin
 }
 
-export interface PurchasedPackage extends CompanyPackage {
-  deactivatedDrivers: number; // drivers that didn't fit, after buying a smaller package once expired
-}
-
 /** The company's current package, from /auth/me. */
 export type CurrentPackage = CompanyPackage;
 

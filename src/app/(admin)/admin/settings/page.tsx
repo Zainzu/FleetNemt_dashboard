@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { TwoStepLoginCard } from "@/components/mfa/two-step-login-card";
 import { SettingsView } from "@/components/settings/settings-view";
 
 export const metadata: Metadata = { title: "Settings" };
 
 export default function SettingsPage() {
-  return <SettingsView />;
+  return (
+    <SettingsView>
+      <TwoStepLoginCard />
+    </SettingsView>
+  );
 }

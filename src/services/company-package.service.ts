@@ -1,6 +1,6 @@
 import { api } from "@/lib/api/client";
 import type { ApiSuccess } from "@/types/api";
-import type { PlanOption, PurchasedPackage } from "@/types/company-package";
+import type { CompanyPackage, PlanOption } from "@/types/company-package";
 
 export const CompanyPackageService = {
   /** Packages on sale (public endpoint), cheapest first. */
@@ -17,7 +17,7 @@ export const CompanyPackageService = {
 
   /** Starts the package now and replaces the current one. */
   async purchase(packageId: string) {
-    const { data } = await api.post<ApiSuccess<PurchasedPackage>>("/company-packages", { packageId });
+    const { data } = await api.post<ApiSuccess<CompanyPackage>>("/company-packages", { packageId });
     return data.data;
   },
 };

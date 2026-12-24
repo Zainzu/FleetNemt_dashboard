@@ -1,5 +1,6 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import { endSession, refreshSession } from "@/lib/auth/session";
+import { reloadForNewMode } from "@/lib/auth/switch-mode";
 import { useAuthStore } from "@/store/auth-store";
 
 // A 401 from these means "log in again", not "refresh and retry".
@@ -17,6 +18,16 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(undefined, async (error) => {
+  // Impersonation was started or exited in another tab: this page belongs to the old mode.
+  if (error.response?.data?.errorCode === "SESSION_MODE_CHANGED") {
+    reloadForNewMode();
+    throw error;
+  }
+  if (error.response?.data?.errorCode === "IMPERSONATION_ENDED") {
+    useAuthStore.getState().setImpersonationOver();
+    throw error;
+  }
+
   // The package ran out: reload the profile so the package guard sends the user to choose one.
   if (error.response?.status === 403 && error.response.data?.errorCode === "NO_ACTIVE_PACKAGE") {
     import("@/services/auth.service") // dynamic: the service imports this file

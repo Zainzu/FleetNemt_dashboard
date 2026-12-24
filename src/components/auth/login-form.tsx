@@ -6,22 +6,26 @@ import { FormField } from "@/components/form/form-field";
 import { InputWithIcon } from "@/components/form/input-with-icon";
 import { PasswordInput } from "@/components/password-input";
 import { Input } from "@/components/ui/input";
-import { useLogin } from "@/hooks/auth/use-login";
+import type { LoginPayload } from "@/types/auth";
 import { AuthHeader } from "./auth-header";
 import type { AuthPortal } from "./auth-intro";
 import { AuthSubmit } from "./auth-submit";
 import { AuthTabs } from "./auth-tabs";
 
-/** Company admins sign in at /login and super admins at /admin. Each page only accepts its own accounts. */
-export function LoginForm({ portal = "company" }: { portal?: AuthPortal }) {
-  const { mutate, isPending, isSuccess } = useLogin(portal);
-  const busy = isPending || isSuccess; // stay busy until the redirect lands
+interface LoginFormProps {
+  portal: AuthPortal;
+  busy: boolean;
+  onSubmit: (payload: LoginPayload) => void;
+}
+
+/** Email and password. Company admins sign in at /login and super admins at /admin. */
+export function LoginForm({ portal, busy, onSubmit }: LoginFormProps) {
   const isAdmin = portal === "admin";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
-    mutate({
+    onSubmit({
       email: String(form.get("email")),
       password: String(form.get("password")),
     });
